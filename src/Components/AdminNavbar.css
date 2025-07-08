@@ -1,0 +1,148 @@
+/* Admin Navbar Styles */
+
+.admin-navbar {
+  width: 100%;
+  height: 64px;
+  background: rgb(60, 62, 195);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px 0 28px;
+  box-shadow: 0 2px 12px rgba(25, 118, 210, 0.08);
+  position: relative;
+  z-index: 10;
+}
+
+.admin-navbar-brand {
+  color: #100467;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  
+  display: flex;
+  align-items: center;
+}
+
+.admin-navbar-badge {
+  background: #fff;
+  color: #1976d2;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 2px 10px;
+  margin-left: 12px;
+  box-shadow: 0 1px 4px rgba(25, 118, 210, 0.10);
+}
+
+.admin-navbar-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-navbar-profile-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.admin-navbar-profile-menu {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  background: #fff;
+  color: #1976d2;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(25, 118, 210, 0.13);
+  min-width: 150px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  animation: fadeInMenu 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-navbar-profile-menu a {
+  color: #1976d2;
+  text-decoration: none;
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+}
+
+.admin-navbar-profile-menu a:hover {
+  background: #e3f2fd;
+  color: #125ea2;
+}
+
+.admin-navbar-profile-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background: #e3f2fd;
+}
+
+.admin-navbar-profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e3f2fd;
+  margin-right: 10px;
+}
+
+.admin-navbar-profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.admin-navbar-profile-name {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.admin-navbar-profile-role {
+  font-size: 0.95rem;
+  color: #e3f2fd;
+  font-weight: 500;
+}
+
+@keyframes fadeInMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-navbar {
+    padding: 0 10px 0 10px;
+    height: 54px;
+  }
+  .admin-navbar-brand {
+    font-size: 1.2rem;
+  }
+  .admin-navbar-profile-img {
+    width: 32px;
+    height: 32px;
+  }
+}

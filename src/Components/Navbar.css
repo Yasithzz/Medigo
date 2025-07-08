@@ -1,0 +1,73 @@
+/* Navbar.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar {
+  display: flex;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(60, 62, 195);
+  padding: 0.65rem 1.5rem; /* reduced vertical and horizontal padding */
+  color: rgb(197, 204, 208);
+}
+
+.navbar-logo {
+  color: #100467;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.navbar-links a {
+  color: rgb(229, 234, 236);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+  color: #100467;
+}
+
+.navbar-links a:active {
+  color: #143a5c;
+}
+
+.navbar-links .active-link {
+  color: #100467 !important;
+  font-weight: bold;
+}
+
+
+
+.login-btn {
+  background-color: #2d7fa2;
+  color: black;
+  padding: 10px 64px;
+  min-width: 50px;
+  border-radius: 4px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 24px;
+}
+
+.login-btn:hover {
+  background-color: #99c4d4;
+  color: white;
+}

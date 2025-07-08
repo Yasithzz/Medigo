@@ -1,0 +1,188 @@
+body{
+    margin: 0;
+    padding: 0;
+    /* background-image removed to prevent Webpack error. Use inline style in React component if needed. */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh;
+    
+}
+
+.block1{
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 20px;
+   
+}
+
+.img1 {
+    width: 300px;
+    height: 300px;
+    border: 4px solid #07044d;
+    object-fit: cover;
+    border-radius: 50%;
+}
+/*.img1{
+    width: 300px;
+    height: 300px;
+    
+    border: 4px solid #07044d;
+    object-fit: cover;
+    clip-path: polygon(
+       50% 0%,
+        100% 38%,
+        82% 100%,
+        18% 100%,
+        0% 38%
+    );
+    overflow: hidden;
+
+}*/
+.showproduct {
+    
+
+   display: flex;
+  justify-content: center;
+  width: 100%;
+  background: #7cc7e1;
+  border: 2px solid #1976d2;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 24px 32px;
+  margin: 32px 0 32px 32px;
+  max-width: 250px;
+  text-align: center;
+  transition: transform 0.2s cubic-bezier(0.4,0,0.2,1), box-shadow 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+.showproduct:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(25, 118, 210, 0.18);
+  z-index: 2;
+}
+
+.product-details-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #125ea2;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.product-details-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #1976d2;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.product-details-link:hover {
+  color: #0d47a1;
+  text-decoration: underline;
+}
+
+.product-details-desc {
+  margin-top: 8px;
+  color: #333;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.product-details-link-box {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+}
+
+.product-details-link-box:hover {
+  text-decoration: none;
+}
+
+.home-header {
+    text-align: left;
+    margin-top: 20px;
+    font-size: 2.5rem;
+    color: #07044d;
+    font-weight: bold;
+    animation: homeHeaderFadeIn 1.3s cubic-bezier(0.4,0,0.2,1) 0.1s both;
+}
+
+.home-title {
+    display: block;
+    animation: homeTitleFadeIn 1.5s cubic-bezier(0.4,0,0.2,1) 0.3s both;
+}
+
+.home-subtitle {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #333;
+    font-weight: 500;
+    animation: homeSubtitleFadeIn 1.7s cubic-bezier(0.4,0,0.2,1) 0.7s both;
+}
+
+@keyframes homeHeaderFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes homeTitleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes homeSubtitleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-bg-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.5); /* white overlay, 0.5 opacity */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Ensure content is above overlay */
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+
+.center-product-box {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
