@@ -22,7 +22,7 @@ function App() {
           <Route path='/Services' element={<Services />} />
           <Route path='/Contact' element={<Contact />} />
           <Route path='/Login' element={<Login />} />
-          <Route path='/Productview' element={<Productview />} />
+          <Route path='/productview' element={<Productview />} />
           <Route path='/signup' element={<Signup />} />
           <Route path='/forgot-password' element={<Resetpassword />} />
           {/*  ADMIN DASHBOARD WITH NESTED ROUTES */}
