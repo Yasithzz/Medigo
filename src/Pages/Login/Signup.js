@@ -21,9 +21,9 @@ export default function Signup() {
         }}>
             <div className="home-bg-overlay"></div>
             <div className='content'>
-               
+               <br/><br/>
 
-                <form className="Signupform">
+                <form className="Signupform"  onSubmit={handleSubmit}>
                     <div className="signup-field">
                         <label htmlFor="name">Name</label>
                         <input type="text" id="name" name="name" placeholder="Enter your name" required />
@@ -36,6 +36,10 @@ export default function Signup() {
                         <label htmlFor="password">Password</label>
                         <input type="password" id="password" name="password" placeholder="Enter your password" required />
                     </div>
+                    <div className="signup-field">
+                        <label htmlFor="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter your address" required />
+                    </div>
                     <button type="submit" className="signup-btn">Sign Up</button>
                     <div className="signup-links">
                         <span className="login-link">
@@ -46,6 +50,7 @@ export default function Signup() {
                     </div>
 
               </form> 
+              <br/><br/>
 
 
   
@@ -54,4 +59,17 @@ export default function Signup() {
     <Footer/>
     </div>
   )
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    // Set default role as 'customer' (not shown in form)
+    data.role = 'customer';
+    // TODO: send 'data' to your backend API for registration
+    // Example: fetch('/api/signup', { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } })
+    // .then(...)
+    console.log('Signup data:', data); // For development, remove in production
+  }
 }
