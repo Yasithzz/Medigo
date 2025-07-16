@@ -32,6 +32,7 @@
 .navbar-links {
   list-style: none;
   display: flex;
+  color: #e3f2fd;
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
@@ -47,20 +48,22 @@
   transition: background 0.2s, color 0.2s;
 }
 
+.navbar-links a:visited {
+  background: #1976d2;
+  color: #fff !important;
+}
+
 .navbar-links a:hover {
   background: #6fb8ed;
-  color: #1976d2;
+  color: #fff !important;
 }
 
 .navbar-links a:active {
   background: #4ea9f4;
-  color: #143a5c;
+  color: #fff !important;
 }
 
-.navbar-links a:visited {
-  background: #539ce6;
-  color: #090909 !important;
-}
+
 
 .navbar-links .active-link {
   background: #5fa4d6;
