@@ -1,0 +1,121 @@
+.home-bg-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.5); /* white overlay, 0.5 opacity */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.content{
+  position: relative;
+  z-index: 1;
+}
+
+.services-hero {
+  background: rgba(255,255,255,0.92);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(25, 118, 210, 0.08);
+  padding: 36px 32px 28px 32px;
+  max-width: 1400px;
+  margin: 48px auto 32px auto;
+  text-align: center;
+}
+
+.services-title {
+  font-size: 2.2rem;
+  color: #1976d2;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.services-desc {
+  font-size: 1.15rem;
+  color: #222;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+.brand-highlight {
+  color: #125ea2;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.services-keyword {
+  color: #1976d2;
+  font-weight: 700;
+}
+
+.services-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  margin: 32px auto 48px auto;
+  max-width: 1200px;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(25, 118, 210, 0.10);
+  padding: 28px 22px 22px 22px;
+  width: 260px;
+  text-align: center;
+  transition: box-shadow 0.2s, transform 0.3s cubic-bezier(.25,.8,.25,1);
+  position: relative;
+}
+
+.service-card:hover {
+  box-shadow: 0 6px 32px rgba(25, 118, 210, 0.18);
+  transform: scale(1.08);
+  z-index: 2;
+}
+
+.service-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.10);
+}
+
+.service-card h2 {
+  font-size: 1.25rem;
+  color: #1976d2;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.5;
+}
+
+.service-popup {
+  position: absolute;
+  top: -54px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1976d2;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 2px 12px rgba(25, 118, 210, 0.15);
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.95;
+  transition: opacity 0.2s;
+}
+
+.service-card:hover .service-popup {
+  opacity: 1;
+}
