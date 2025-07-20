@@ -3,19 +3,20 @@ import { useNavigate } from 'react-router-dom';
 import './AdminNavbar.css';
 
 export default function AdminNavbar() {
-  // Simulate fetching user info from backend
+  // Read user info directly from localStorage
   const [user, setUser] = useState({
-    name: 'Admin User',
-    role: 'Super Admin',
+    name: localStorage.getItem('userName') || '',
+    role: localStorage.getItem('userRole') || '',
   });
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const navigate = useNavigate();
 
+  // No need to fetch from backend, just use localStorage
   useEffect(() => {
-    // Example: fetch user info from backend
-    // fetch('/api/admin/profile').then(res => res.json()).then(data => setUser(data));
-    // For now, using static data above
+    const name = localStorage.getItem('userName') || '';
+    const role = localStorage.getItem('userRole') || '';
+    setUser({ name, role });
   }, []);
 
   useEffect(() => {
@@ -34,7 +35,14 @@ export default function AdminNavbar() {
 
   const handleLogout = (e) => {
     e.preventDefault();
-    // TODO: Add logout logic (clear auth, etc.)
+    // Clear all user session data from localStorage
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('userRole');
+    localStorage.removeItem('login_token');
+    // Clear any other user-related data
+    localStorage.clear();
+    // Navigate to home page
     navigate('/');
   };
 

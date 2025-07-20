@@ -25,8 +25,8 @@ function App() {
           <Route path='/productview' element={<Productview />} />
           <Route path='/signup' element={<Signup />} />
           <Route path='/forgot-password' element={<Resetpassword />} />
-          {/*  ADMIN DASHBOARD WITH NESTED ROUTES */}
-          <Route path='/Admindashboard/*' element={<AdminDashboard />} />
+          {/* ADMIN DASHBOARD WITH NESTED ROUTES */}
+          <Route path='/admin-dashboard/*' element={<AdminDashboard />} />
         </Routes>
       </div>
     </Router>

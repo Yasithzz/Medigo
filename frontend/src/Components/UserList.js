@@ -5,7 +5,7 @@ function UsersList() {
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:8000/api/getData.php')
+    axios.get('http://localhost/Medigo/backend/api/getData.php')
       .then(response => {
         setUsers(response.data);
       })
@@ -34,7 +34,7 @@ function UsersList() {
               <td>{user.user_id}</td>
               <td>{user.name}</td>
               <td>{user.address}</td>
-              <td>{user.emal}</td>      {/* typo matched */}
+              <td>{user.email}</td>      {/* typo matched */}
               <td>{user.password}</td>
               <td>{user.role}</td>
             </tr>

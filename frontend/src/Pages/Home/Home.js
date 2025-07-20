@@ -4,6 +4,7 @@ import Footer from '../../Components/Footer';
 import './Home.css';
 import { Link } from 'react-router-dom';
 import UsersList from '../../Components/UserList';
+import AdminNavbar from '../../Components/AdminNavbar';
 
 const heroImages = [
   '/images/img1.jpg',
@@ -29,6 +30,7 @@ export default function Home() {
     <div>
       
       <Navbar/>
+      <AdminNavbar/>
       <div style={{
         position: 'relative',
         minHeight: '60vh',
@@ -39,13 +41,13 @@ export default function Home() {
         overflow: 'hidden'
         }}>
         <div className="home-bg-overlay"></div>
-
+          
         <div className='content'><br/>
-        <UsersList/>
+         
            <div className='home-header' style={{ minWidth: '320px', paddingLeft: '0', textAlign: 'left', marginLeft: '20px' }}>
               <h1 className='home-title'>Welcome to MEDIgo</h1>
               <p className='home-subtitle' style={{ textAlign: 'left' }}>Your trusted partner in pharmaceutical excellence</p>
-            </div>
+            </div>   <UsersList/>
           <div className='content1'>
             <div className='home-hero-img' style={{ background: `url('${heroImg}') center/cover no-repeat` }} />
             <div className='home-hero-content'>
