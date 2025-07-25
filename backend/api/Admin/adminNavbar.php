@@ -4,7 +4,7 @@ header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json");
 header("Access-Control-Allow-Methods: POST,GET, OPTIONS");
 
-// Instead of DB, just echo back user info from POST body (simulate login session)
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $raw = file_get_contents("php://input");
     $data = json_decode($raw, true);

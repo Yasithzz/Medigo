@@ -1,31 +1,38 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import AdminSidebar from './AdminSidebar';
-import ManageUsers from './ManageUsers';
-import ManageProducts from './ManageProducts';
-import ViewOrders from './ViewOrders';
-import ViewSales from './ViewSales';
-import AssignRoles from './AssignRoles';
-import './AdminDashboard.css';
+import ManageUsers from './Manage_users/ManageUsers';
+import ManageProducts from './Manage_products/ManageProducts';
+import ViewOrders from './View_orders/ViewOrders';
+import ViewSales from './View_sales/ViewSales';
+import AssignRoles from './Assign_roles/AssignRoles';
+import EditProfile from '../../Components/EditProfile';
 import AdminNavbar from '../../Components/AdminNavbar';
+import './AdminDashboard.css';
+import Adminview from './Adminview';
+import ResetPassword from '../../Components/ResetPassword';
 
 export default function AdminDashboard() {
   return (
-
-    <div style={{ flex: 1 }}>
-        <AdminNavbar/>
-    <div style={{ display: 'flex' }}>
+    <div className="admin-dashboard-layout">
+      {/* 1. Navbar */}
+      <AdminNavbar/>
+      
+      {/* 2. Sidebar */}
       <AdminSidebar/>
       
-        <div style={{ padding: '20px' }}>
-          <Routes>
-            <Route path="manageusers" element={<ManageUsers />} />
-            <Route path="products" element={<ManageProducts />} />
-            <Route path="orders" element={<ViewOrders />} />
-            <Route path="sales" element={<ViewSales />} />
-            <Route path="roles" element={<AssignRoles />} />
-          </Routes>
-        </div>
+      {/* 3. Content Area */}
+      <div className="admin-dashboard-content">
+        <Routes>
+          <Route path="/" element={<Adminview />} />
+          <Route path="manageusers" element={<ManageUsers />} />
+          <Route path="products" element={<ManageProducts />} />
+          <Route path="orders" element={<ViewOrders />} />
+          <Route path="sales" element={<ViewSales />} />
+          <Route path="roles" element={<AssignRoles />} />
+          <Route path="editprofile" element={<EditProfile />} />
+          <Route path="reset-password" element={<ResetPassword/>} />
+        </Routes>
       </div>
     </div>
   );

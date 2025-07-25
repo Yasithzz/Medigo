@@ -1,106 +1,122 @@
-/* Admin Dashboard Main Container */
-.admin-dashboard-container {
+.admin-dashboard-layout {
   min-height: 100vh;
-  background: linear-gradient(120deg, #e3f2fd 0%, #bbdefb 100%);
-  padding: 40px 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  margin: 0;
+  padding: 0;
+  /* Add padding-top to account for fixed navbar */
+  padding-top: 64px;
 }
 
-/* Dashboard Card Styles */
-.admin-dashboard-card {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(25, 118, 210, 0.10);
-  padding: 32px 28px;
-  margin: 18px 0;
-  width: 100%;
-  max-width: 900px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.admin-dashboard-title {
-  font-size: 2.1rem;
-  color: #1976d2;
-  font-weight: 700;
-  margin-bottom: 18px;
-  letter-spacing: 1px;
-}
-
-.admin-dashboard-section-title {
-  font-size: 1.25rem;
-  color: #1565c0;
-  font-weight: 600;
-  margin: 18px 0 10px 0;
-}
-
-.admin-dashboard-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 24px;
-}
-
-.admin-dashboard-table th, .admin-dashboard-table td {
-  border: 1px solid #e3e3e3;
-  padding: 10px 14px;
-  text-align: left;
-}
-
-.admin-dashboard-table th {
-  background: #e3f2fd;
-  color: #1976d2;
-  font-weight: 600;
-}
-
-.admin-dashboard-table tr:nth-child(even) {
-  background: #f7fbff;
-}
-
-.admin-dashboard-btn {
-  background: #1976d2;
-  color: #fff;
+.admin-dashboard-content {
+  margin-left: 280px;
+  margin-top: 0;
+  min-height: calc(100vh - 64px);
+  width: calc(100% - 280px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent;
+  position: relative; /* Changed from absolute to relative */
+  top: 0; /* Reset top position since navbar is now fixed */
+  padding: 0;
+  /* Remove any gaps */
   border: none;
-  border-radius: 6px;
-  padding: 8px 20px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-  margin-right: 10px;
+  outline: none;
 }
 
-.admin-dashboard-btn:hover {
-  background: #1565c0;
+/* Remove any default margins and padding from child containers */
+.admin-dashboard-content > * {
+  margin: 0;
+  padding: 0;
 }
 
-.admin-dashboard-stats {
-  display: flex;
-  gap: 32px;
-  margin-bottom: 24px;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .admin-dashboard-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
 }
 
-.admin-dashboard-stat-box {
-  background: #e3f2fd;
-  border-radius: 10px;
-  padding: 18px 28px;
+@media (max-width: 480px) {
+  .admin-dashboard-content {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+}
+
+/* Common page wrapper for all admin pages - starts directly under navbar */
+.admin-page-wrapper {
+  padding: 0;
+  min-height: calc(100vh - 64px);
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  background: transparent;
+}
+
+.admin-page-container {
+  background: white;
+  padding: 40px;
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  position: relative;
+  z-index: 10;
+  min-height: calc(100vh - 64px);
+}
+
+.admin-page-container h1 {
   color: #1976d2;
-  font-size: 1.1rem;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.07);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-align: center;
+  padding-top: 0;
 }
 
-@media (max-width: 700px) {
-  .admin-dashboard-card {
-    padding: 18px 8px;
+.admin-page-container p {
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Responsive page containers */
+@media (max-width: 768px) {
+  .admin-page-wrapper {
+    padding: 0;
   }
-  .admin-dashboard-stats {
-    flex-direction: column;
-    gap: 16px;
+  
+  .admin-page-container {
+    padding: 30px 20px;
   }
+  
+  .admin-page-container h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-page-container h1 {
+    font-size: 1.8rem;
+  }
+  
+  .admin-page-container p {
+    font-size: 1rem;
+  }
+}
+
+/* Remove any potential gaps or margins */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
 }

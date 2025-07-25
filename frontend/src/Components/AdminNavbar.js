@@ -46,6 +46,25 @@ export default function AdminNavbar() {
     navigate('/');
   };
 
+  const handleEditProfile = (e) => {
+    e.preventDefault();
+    setMenuOpen(false); // Close the menu
+    navigate('/admin-dashboard/editprofile'); // Navigate to edit profile page
+  };
+
+  const handleChangePassword = (e) => {
+    e.preventDefault();
+    setMenuOpen(false); // Close the menu
+    navigate('/admin-dashboard/reset-password'); // Fixed: correct path matching AdminDashboard route
+  };
+
+  const handleNotifications = (e) => {
+    e.preventDefault();
+    setMenuOpen(false); // Close the menu
+    // You can add notifications functionality here later
+    alert('Notifications feature coming soon!');
+  };
+
   return (
     <nav className="admin-navbar">
       <div className="admin-navbar-brand">Medigo <span className="admin-navbar-badge">Admin</span></div>
@@ -70,9 +89,30 @@ export default function AdminNavbar() {
         </button>
         {menuOpen && (
           <div className="admin-navbar-profile-menu">
-            <a href="#settings">Settings</a>
-            <a href="#privacy">Privacy</a>
-            <a href="#logout" onClick={handleLogout}>Logout</a>
+            <a href="#notifications" onClick={handleNotifications}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/>
+              </svg>
+              <span>Notifications</span>
+            </a>
+            <a href="#editprofile" onClick={handleEditProfile}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
+              </svg>
+              <span>Edit Profile</span>
+            </a>
+            <a href="#passwordchange" onClick={handleChangePassword}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" fill="currentColor"/>
+              </svg>
+              <span>Change Password</span>
+            </a>
+            <a href="#logout" onClick={handleLogout}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" fill="currentColor"/>
+              </svg>
+              <span>Logout</span>
+            </a>
           </div>
         )}
       </div>

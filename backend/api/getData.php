@@ -2,9 +2,9 @@
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json");
 
-require_once "../config/db.php";  // Import the connection
+require_once "../config/db.php";  
 
-$sql = "SELECT * FROM user";  // Example table name 'users'
+$sql = "SELECT * FROM user";  
 $result = $conn->query($sql);
 
 $data = [];

@@ -6,6 +6,11 @@
   box-sizing: border-box;
 }
 
+/* Add top padding to body to account for fixed navbar */
+body {
+  padding-top: 56px; /* Navbar height + 2px buffer */
+}
+
 .navbar {
   height: 54px;
   display: flex;
@@ -14,8 +19,12 @@
   background: linear-gradient(90deg, #1976d2 0%, #143a5c 100%);
   padding: 0 40px;
   box-shadow: 0 2px 12px rgba(25, 118, 210, 0.12);
-  position: relative;
-  z-index: 10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
   border-bottom: 2px solid #e3f2fd;
 }
 

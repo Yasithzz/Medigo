@@ -9,7 +9,7 @@ import Services from './Pages/Services/Services';
 import Contact from './Pages/Contact/Contact';
 import Productview from './Pages/Home/Productview';
 import Signup from './Pages/Login/Signup';
-import Resetpassword from './Pages/Login/Resetpassword';
+import Resetpassword from './Pages/AdminDashboard/Resetpassword';
 import AdminDashboard from './Pages/AdminDashboard/AdminDashboard'; // corrected import path
 
 function App() {

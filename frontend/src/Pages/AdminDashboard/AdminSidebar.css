@@ -1,134 +1,241 @@
-/* Admin Sidebar Main Styles */
+/* Add these styles to your existing AdminSidebar.css file */
+/* Update the .admin-sidebar positioning in AdminSidebar.css */
 .admin-sidebar {
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  width: 280px;
+  height: calc(100vh - 64px); /* Adjust height to account for navbar */
   position: fixed;
-  top: 0;
-  left: -260px;
-  width: 240px;
-  height: 100vh;
-  background: linear-gradient(135deg, #1976d2 60%, #64b5f6 100%);
-  color: #fff;
-  box-shadow: 2px 0 12px rgba(25, 118, 210, 0.08);
-  z-index: 200;
-  transition: left 0.3s cubic-bezier(.4,0,.2,1);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  padding-top: 32px;
-}
-
-.admin-sidebar.open {
   left: 0;
+  top: 64px; /* Start from under the navbar */
+  z-index: 1000;
 }
 
 .admin-sidebar-header-container {
+  padding: 25px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.admin-logo {
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin-bottom: 32px;
+  gap: 15px;
+}
+
+.logo-icon {
+  background: rgba(255, 255, 255, 0.15);
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  color: white;
+}
+
+.logo-icon svg {
+  color: white;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .admin-sidebar-header {
-  font-size: 1.4rem;
-  font-weight: 700;
-  text-align: center;
-  letter-spacing: 1px;
-  background: #fff;
-  color: #1976d2;
-  border: 2px solid #1976d2;
-  border-radius: 10px;
-  padding: 10px 24px;
-  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
-  display: inline-block;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.admin-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin-top: 2px;
 }
 
 .admin-sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 18px;
+  padding: 20px 0;
+  list-style: none;
+  margin: 0;
+}
+
+.admin-sidebar-nav li {
+  margin: 5px 15px;
 }
 
 .admin-sidebar-link {
   display: flex;
   align-items: center;
-  padding: 12px 16px;
-  border-radius: 8px;
-  color: #fff;
-  font-size: 1.08rem;
-  font-weight: 500;
+  gap: 15px;
+  padding: 15px 20px;
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
-  transition: background 0.18s, color 0.18s;
-  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
 }
 
-.admin-sidebar-link:hover, .admin-sidebar-link.active {
-  background: #fff;
-  color: #1976d2;
+.admin-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transform: translateX(5px);
+  backdrop-filter: blur(10px);
 }
 
-.admin-sidebar-icon {
-  margin-right: 12px;
-  font-size: 1.2rem;
+.admin-sidebar-link.active-link {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #fff;
 }
 
-.admin-sidebar-toggle {
-  position: fixed;
-  top: 18px;
-  left: 18px;
-  z-index: 300;
-  background: #1976d2;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  font-size: 1.6rem;
-  padding: 6px 16px;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.10);
-  transition: background 0.2s;
+.admin-sidebar-link.active-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(45deg, #fff, rgba(255, 255, 255, 0.8));
 }
 
-.admin-sidebar-toggle:hover {
-  background: #1565c0;
+.nav-icon {
+  min-width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
 }
 
-.admin-sidebar-backdrop {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.18);
-  z-index: 150;
+.nav-icon svg {
+  color: inherit;
+  transition: all 0.3s ease;
 }
 
-@media (max-width: 900px) {
+.admin-sidebar-link:hover .nav-icon svg {
+  transform: scale(1.1);
+}
+
+.nav-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.sidebar-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.admin-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.admin-avatar {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.admin-avatar svg {
+  color: white;
+}
+
+.admin-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-name {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.admin-status {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.admin-status::before {
+  content: '●';
+  color: #4caf50;
+  font-size: 0.8rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
   .admin-sidebar {
-    width: 70px;
-    padding-top: 18px;
+    width: 280px;
   }
-  .admin-sidebar-header {
-    font-size: 1rem;
-    margin-bottom: 18px;
+  
+  .admin-logo {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
   }
-  .admin-sidebar-link {
-    padding: 10px 8px;
-    font-size: 0.98rem;
-    justify-content: center;
-  }
-  .admin-sidebar-icon {
-    margin-right: 0;
+  
+  .nav-text {
+    font-size: 0.9rem;
   }
 }
 
-@media (min-width: 900px) {
-  .admin-sidebar,
-  .admin-sidebar.open {
-    left: 0;
-    position: static;
-    width: 240px;
-    box-shadow: 2px 0 12px rgba(25, 118, 210, 0.08);
+/* Animation for active state */
+@keyframes slideIn {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
   }
-  .admin-sidebar-toggle {
-    display: none;
+  to {
+    transform: translateX(0);
+    opacity: 1;
   }
-  .admin-sidebar-backdrop {
-    display: none;
-  }
+}
+
+.admin-sidebar-link.active-link {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* SVG Icon hover effects */
+.admin-sidebar-link:hover .nav-text {
+  font-weight: 600;
+}
+
+.nav-icon svg,
+.logo-icon svg,
+.admin-avatar svg {
+  transition: all 0.3s ease;
+}
+
+.admin-sidebar-link:hover .nav-icon svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }

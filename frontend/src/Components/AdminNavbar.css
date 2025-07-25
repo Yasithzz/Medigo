@@ -1,98 +1,96 @@
-/* Admin Navbar Styles */
-
+/* Admin Navbar Container - Change position to fixed */
 .admin-navbar {
-  width: 100%;
-  height: 64px;
-  background: rgb(60, 62, 195);
-  color: #fff;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 0 36px 0 28px;
-  box-shadow: 0 2px 12px rgba(25, 118, 210, 0.08);
-  position: relative;
-  z-index: 10;
+  align-items: center;
+  padding: 0 2rem;
+  background: linear-gradient(135deg, #7498bd 0%, #063367 100%);
+  color: white;
+  height: 64px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: fixed; /* Changed from sticky to fixed */
+  top: 0;
+  left: 0; /* Add left position */
+  right: 0; /* Add right position */
+  width: 100%; /* Ensure full width */
+  z-index: 1001; /* Increase z-index to be above sidebar */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  /* Force hardware acceleration */
+  transform: translateZ(0);
+  /* Prevent scrolling */
+  backface-visibility: hidden;
 }
-
+/* Brand Section */
 .admin-navbar-brand {
-  color: #100467;
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  font-style: italic;
   font-size: 1.5rem;
-  font-weight: bold;
-  letter-spacing: 1px;
-  
+  font-weight: 700;
+  color: white;
   display: flex;
   align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
 }
 
 .admin-navbar-badge {
-  background: #fff;
-  color: #1976d2;
-  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
   font-weight: 600;
-  border-radius: 8px;
-  padding: 2px 10px;
-  margin-left: 12px;
-  box-shadow: 0 1px 4px rgba(25, 118, 210, 0.10);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
 }
 
+/* Profile Section */
 .admin-navbar-profile {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
 .admin-navbar-profile-btn {
-  background: none;
-  border: none;
-  padding: 0;
   display: flex;
   align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  color: white;
   cursor: pointer;
-  outline: none;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.admin-navbar-profile-menu {
+.admin-navbar-profile-btn::before {
+  content: '';
   position: absolute;
-  top: 54px;
+  top: 0;
+  left: 0;
   right: 0;
-  background: #fff;
-  color: #1976d2;
-  border-radius: 10px;
-  box-shadow: 0 4px 18px rgba(25, 118, 210, 0.13);
-  min-width: 150px;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  padding: 10px 0;
-  animation: fadeInMenu 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
 }
 
-.admin-navbar-profile-menu a {
-  color: #1976d2;
-  text-decoration: none;
-  padding: 10px 18px;
-  font-size: 1rem;
-  font-weight: 500;
-  transition: background 0.18s, color 0.18s;
+.admin-navbar-profile-btn:hover::before {
+  opacity: 1;
 }
 
-.admin-navbar-profile-menu a:hover {
-  background: #e3f2fd;
-  color: #125ea2;
+.admin-navbar-profile-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.admin-navbar-profile-img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #fff;
-  background: #e3f2fd;
-}
-
+/* Profile Icon */
 .admin-navbar-profile-icon {
   display: flex;
   align-items: center;
@@ -100,32 +98,77 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #e3f2fd;
-  margin-right: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
 }
 
+.admin-navbar-profile-btn:hover .admin-navbar-profile-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+/* Profile Info */
 .admin-navbar-profile-info {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .admin-navbar-profile-name {
-  font-size: 1.08rem;
   font-weight: 600;
-  color: #fff;
+  font-size: 1rem;
+  line-height: 1.2;
+  margin-bottom: 2px;
+  color: white;
 }
 
 .admin-navbar-profile-role {
-  font-size: 0.95rem;
-  color: #e3f2fd;
+  font-size: 0.75rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-@keyframes fadeInMenu {
+/* Professional Dropdown Menu with Enhanced Colors */
+.admin-navbar-profile-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafb 100%);
+  border-radius: 16px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.05);
+  min-width: 240px;
+  padding: 12px;
+  z-index: 1001;
+  border: 1px solid rgba(25, 118, 210, 0.08);
+  backdrop-filter: blur(20px);
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.admin-navbar-profile-menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1976d2, #2196f3, #03a9f4);
+  border-radius: 16px 16px 0 0;
+}
+
+@keyframes slideDown {
   from {
     opacity: 0;
-    transform: translateY(-10px) scale(0.98);
+    transform: translateY(-15px) scale(0.95);
   }
   to {
     opacity: 1;
@@ -133,16 +176,298 @@
   }
 }
 
-@media (max-width: 600px) {
+/* Professional Menu Items */
+.admin-navbar-profile-menu a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: #2c3e50;
+  border-radius: 12px;
+  margin: 3px 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  font-size: 14px;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+/* Professional hover effects */
+.admin-navbar-profile-menu a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(25, 118, 210, 0.05) 0%, rgba(33, 150, 243, 0.03) 100%);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.admin-navbar-profile-menu a:hover::before {
+  opacity: 1;
+}
+
+.admin-navbar-profile-menu a:hover {
+  color: #1976d2;
+  background: linear-gradient(135deg, rgba(25, 118, 210, 0.08) 0%, rgba(33, 150, 243, 0.05) 100%);
+  border-color: rgba(25, 118, 210, 0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.1);
+}
+
+.admin-navbar-profile-menu a:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Professional Menu Item Icons */
+.admin-navbar-profile-menu a svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+  width: 18px;
+  height: 18px;
+  color: #64748b;
+}
+
+.admin-navbar-profile-menu a:hover svg {
+  opacity: 1;
+  color: #1976d2;
+  transform: scale(1.1);
+}
+
+/* Professional Menu Item Text */
+.admin-navbar-profile-menu a span {
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  color: #2c3e50;
+  letter-spacing: 0.3px;
+}
+
+.admin-navbar-profile-menu a:hover span {
+  font-weight: 600;
+  color: #1976d2;
+}
+
+/* Professional logout styling */
+.admin-navbar-profile-menu a[href="#logout"] {
+  margin-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 16px;
+}
+
+.admin-navbar-profile-menu a[href="#logout"]:hover {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.08) 0%, rgba(229, 57, 53, 0.05) 100%);
+  color: #d32f2f;
+  border-color: rgba(244, 67, 54, 0.15);
+}
+
+.admin-navbar-profile-menu a[href="#logout"]:hover svg {
+  color: #d32f2f;
+}
+
+.admin-navbar-profile-menu a[href="#logout"]:hover span {
+  color: #d32f2f;
+}
+
+/* Professional separator line */
+.admin-navbar-profile-menu a:nth-child(3)::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.08), transparent);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
   .admin-navbar {
-    padding: 0 10px 0 10px;
-    height: 54px;
+    padding: 0 1rem;
+    height: 56px;
   }
+
   .admin-navbar-brand {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
-  .admin-navbar-profile-img {
-    width: 32px;
-    height: 32px;
+
+  .admin-navbar-badge {
+    display: none;
+  }
+
+  .admin-navbar-profile-info {
+    display: none;
+  }
+
+  .admin-navbar-profile-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .admin-navbar-profile-menu {
+    min-width: 200px;
+    right: -8px;
+  }
+
+  .admin-navbar-profile-menu a {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-navbar {
+    padding: 0 0.75rem;
+  }
+
+  .admin-navbar-profile-btn {
+    padding: 6px 8px;
+  }
+
+  .admin-navbar-profile-menu {
+    right: -16px;
+    min-width: 180px;
+  }
+}
+
+/* Focus styles for accessibility */
+.admin-navbar-profile-btn:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.admin-navbar-profile-menu a:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: -2px;
+  background: linear-gradient(135deg, rgba(25, 118, 210, 0.08) 0%, rgba(33, 150, 243, 0.05) 100%);
+}
+
+/* Professional Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .admin-navbar-profile-menu {
+    background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .admin-navbar-profile-menu::before {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+  }
+
+  .admin-navbar-profile-menu a {
+    color: #e2e8f0;
+  }
+
+  .admin-navbar-profile-menu a:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(96, 165, 250, 0.08) 100%);
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.2);
+  }
+
+  .admin-navbar-profile-menu a svg {
+    color: #94a3b8;
+  }
+
+  .admin-navbar-profile-menu a:hover svg {
+    color: #60a5fa;
+  }
+
+  .admin-navbar-profile-menu a span {
+    color: #e2e8f0;
+  }
+
+  .admin-navbar-profile-menu a:hover span {
+    color: #60a5fa;
+  }
+
+  .admin-navbar-profile-menu a[href="#logout"]:hover {
+    background: linear-gradient(135deg, rgba(248, 113, 113, 0.15) 0%, rgba(239, 68, 68, 0.08) 100%);
+    color: #f87171;
+  }
+
+  .admin-navbar-profile-menu a[href="#logout"]:hover svg,
+  .admin-navbar-profile-menu a[href="#logout"]:hover span {
+    color: #f87171;
+  }
+}
+
+/* Animation for menu items */
+.admin-navbar-profile-menu a:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.admin-navbar-profile-menu a:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.admin-navbar-profile-menu a:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.admin-navbar-profile-menu a:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.admin-navbar-profile-menu a {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth transitions */
+* {
+  box-sizing: border-box;
+}
+
+.admin-navbar * {
+  transition: all 0.2s ease;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .admin-navbar {
+    border-bottom: 2px solid white;
+  }
+
+  .admin-navbar-profile-menu {
+    border: 2px solid #1976d2;
+    background: #ffffff;
+  }
+
+  .admin-navbar-profile-menu a:hover {
+    background: #1976d2;
+    color: white;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .admin-navbar *,
+  .admin-navbar-profile-menu a {
+    animation: none;
+    transition: none;
+  }
+
+  .admin-navbar-profile-btn:hover {
+    transform: none;
+  }
+
+  .admin-navbar-profile-menu a:hover {
+    transform: none;
   }
 }
