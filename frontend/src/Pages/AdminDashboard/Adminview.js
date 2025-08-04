@@ -39,14 +39,16 @@ export default function Adminview() {
       }
 
       const result = await response.json();
+      console.log('API Response:', result); // Debug log
       
-      if (result.success) {
+      if (result.success && result.data) {
+        // Map the backend response to frontend state
         setStats({
-          totalUsers: result.data.totalUsers,
-          activeUsers: result.data.activeUsers,
-          totalOrders: result.data.totalOrders,
-          totalProducts: result.data.totalProducts,
-          totalRevenue: result.data.totalRevenue
+          totalUsers: result.data.userCount || 0,
+          activeUsers: result.data.userCount || 0, // Same as total users for now
+          totalOrders: result.data.orderCount || 0,
+          totalProducts: result.data.productCount || 0,
+          totalRevenue: result.data.revenue || 0
         });
       } else {
         throw new Error(result.message || 'Failed to fetch dashboard data');
@@ -86,8 +88,9 @@ export default function Adminview() {
       }
 
       const result = await response.json();
+      console.log('Activities Response:', result); // Debug log
       
-      if (result.success && result.data.length > 0) {
+      if (result.success && Array.isArray(result.data) && result.data.length > 0) {
         setRecentActivities(result.data);
       } else {
         // Fallback to mock data if no real activities found
@@ -204,15 +207,15 @@ export default function Adminview() {
           
           <div className="hero-stats">
             <div className="hero-stat">
-              <span className="stat-number">{stats.activeUsers.toLocaleString()}</span>
+              <span className="stat-number">{(stats.activeUsers || 0).toLocaleString()}</span>
               <span className="stat-label">Active Users</span>
             </div>
             <div className="hero-stat">
-              <span className="stat-number">{stats.totalOrders.toLocaleString()}</span>
+              <span className="stat-number">{(stats.totalOrders || 0).toLocaleString()}</span>
               <span className="stat-label">Orders Today</span>
             </div>
             <div className="hero-stat">
-              <span className="stat-number">Rs {stats.totalRevenue.toLocaleString()}</span>
+              <span className="stat-number">Rs {(stats.totalRevenue || 0).toLocaleString()}</span>
               <span className="stat-label">Revenue Today</span>
             </div>
           </div>
@@ -230,7 +233,7 @@ export default function Adminview() {
           <div className="stat-card users" style={{borderLeftColor: '#1976d2'}}>
             <div className="stat-icon" style={{color: '#1976d2'}}>👥</div>
             <div className="stat-info">
-              <h3>{stats.totalUsers.toLocaleString()}</h3>
+              <h3>{(stats.totalUsers || 0).toLocaleString()}</h3>
               <p>Total Customers</p>
               <span className="stat-change positive">↗ Real Data</span>
             </div>
@@ -239,7 +242,7 @@ export default function Adminview() {
           <div className="stat-card orders" style={{borderLeftColor: '#2e7d32'}}>
             <div className="stat-icon" style={{color: '#2e7d32'}}>📋</div>
             <div className="stat-info">
-              <h3>{stats.totalOrders.toLocaleString()}</h3>
+              <h3>{(stats.totalOrders || 0).toLocaleString()}</h3>
               <p>Orders Today</p>
               <span className="stat-change positive">↗ Live Data</span>
             </div>
@@ -248,7 +251,7 @@ export default function Adminview() {
           <div className="stat-card products" style={{borderLeftColor: '#ed6c02'}}>
             <div className="stat-icon" style={{color: '#ed6c02'}}>📦</div>
             <div className="stat-info">
-              <h3>{stats.totalProducts.toLocaleString()}</h3>
+              <h3>{(stats.totalProducts || 0).toLocaleString()}</h3>
               <p>Total Products</p>
               <span className="stat-change neutral">📊 Current</span>
             </div>
@@ -257,7 +260,7 @@ export default function Adminview() {
           <div className="stat-card revenue" style={{borderLeftColor: '#9c27b0'}}>
             <div className="stat-icon" style={{color: '#9c27b0'}}>💰</div>
             <div className="stat-info">
-              <h3>Rs {stats.totalRevenue.toLocaleString()}</h3>
+              <h3>Rs {(stats.totalRevenue || 0).toLocaleString()}</h3>
               <p>Revenue Today</p>
               <span className="stat-change positive">↗ Real Time</span>
             </div>
@@ -301,12 +304,16 @@ export default function Adminview() {
               {activitiesLoading && <span className="loading-text">Loading...</span>}
             </div>
             <div className="activities-list">
-              {recentActivities.map((activity) => (
-                <div key={activity.id} className="activity-item">
-                  <div className="activity-icon">{activity.icon}</div>
+              {recentActivities.map((activity, index) => (
+                <div key={activity.id || index} className="activity-item">
+                  <div className="activity-icon">{activity.icon || '📝'}</div>
                   <div className="activity-content">
-                    <p className="activity-action">{activity.action}</p>
-                    <p className="activity-user">by {activity.user}</p>
+                    <p className="activity-action">
+                      {activity.type === 'user' ? `New user registered: ${activity.name}` : 
+                       activity.type === 'product' ? `New product added: ${activity.name}` : 
+                       activity.action || 'Activity'}
+                    </p>
+                    <p className="activity-user">by {activity.user || 'System'}</p>
                     {activity.details && (
                       <p className="activity-details">{activity.details}</p>
                     )}

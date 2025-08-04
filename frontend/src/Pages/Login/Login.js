@@ -28,17 +28,15 @@ export default function Login() {
         }
         return data;
       })
-     // Update around line 32-35:
       .then(result => {
         if (result.status === 'success') {
           localStorage.setItem('userRole', result.role);
           localStorage.setItem('userName', result.name);
           localStorage.setItem('userEmail', result.email);
-          localStorage.setItem('userId', result.user_id); // ADD THIS LINE
+          localStorage.setItem('userId', result.user_id);
           if (result.role === 'super_admin' || result.role === 'superadmin') {
             navigate('/admin-dashboard');
           } else {
-            // Remove userRole for non-super_admins and redirect to home
             localStorage.removeItem('userRole');
             navigate('/');
           }

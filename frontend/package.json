@@ -2,7 +2,10 @@
   "name": "medigo-frontend",
   "version": "0.1.0",
   "private": true,
-  "proxy": "http://localhost",
+  "description": "Medigo - Healthcare Management System Frontend",
+  "author": "Medigo Team",
+  "license": "MIT",
+  "homepage": "./",
   "dependencies": {
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
@@ -19,13 +22,23 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "lint": "eslint src/**/*.{js,jsx}",
+    "lint:fix": "eslint src/**/*.{js,jsx} --fix",
+    "format": "prettier --write src/**/*.{js,jsx,css,json}",
+    "analyze": "npm run build && npx bundle-analyzer build/static/js/*.js",
+    "serve": "serve -s build -l 3000"
   },
   "eslintConfig": {
     "extends": [
       "react-app",
       "react-app/jest"
-    ]
+    ],
+    "rules": {
+      "no-unused-vars": "warn",
+      "no-console": "warn",
+      "react/prop-types": "off"
+    }
   },
   "browserslist": {
     "production": [
@@ -38,5 +51,30 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.0.0",
+    "serve": "^14.2.0"
+  },
+  "keywords": [
+    "react",
+    "healthcare",
+    "medical",
+    "pharmacy",
+    "medigo",
+    "dashboard",
+    "admin-panel"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yasithzz/Medigo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Yasithzz/Medigo/issues"
   }
 }
