@@ -6,7 +6,7 @@ import ManageProducts from './Manage_products/ManageProducts';
 import ViewOrders from './View_orders/ViewOrders';
 import ViewSales from './View_sales/ViewSales';
 import AssignRoles from './Assign_roles/AssignRoles';
-import EditProfile from '../../Components/EditProfile';
+import EditProfile from './EditProfile';
 import AdminNavbar from '../../Components/AdminNavbar';
 import './AdminDashboard.css';
 import Adminview from './Adminview';

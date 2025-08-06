@@ -9,10 +9,22 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [showError, setShowError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  // Role-based navigation mapping
+  const roleRoutes = {
+    'super_admin': '/admin-dashboard',
+    'delivery_manager': '/delivery-dashboard',
+    'inventory_manager': '/inventory-dashboard',
+    'order_manager': '/order-dashboard',
+    'customer': '/customer-dashboard'
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setLoading(true);
+    
     fetch('http://localhost/Medigo/backend/api/Login/login.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -29,16 +41,31 @@ export default function Login() {
         return data;
       })
       .then(result => {
-        if (result.status === 'success') {
-          localStorage.setItem('userRole', result.role);
-          localStorage.setItem('userName', result.name);
-          localStorage.setItem('userEmail', result.email);
-          localStorage.setItem('userId', result.user_id);
-          if (result.role === 'super_admin' || result.role === 'superadmin') {
-            navigate('/admin-dashboard');
+        console.log('Login response:', result);
+        
+        if (result.status === 'success' && result.user) {
+          // Store user data in localStorage
+          localStorage.setItem('userRole', result.user.role);
+          localStorage.setItem('userName', result.user.name);
+          localStorage.setItem('userEmail', result.user.email);
+          localStorage.setItem('userId', result.user.user_id);
+          localStorage.setItem('login_token', result.user.login_token);
+          
+          // Store dashboard info
+          if (result.dashboard) {
+            localStorage.setItem('userTheme', result.dashboard.theme);
+            localStorage.setItem('userPermissions', JSON.stringify(result.dashboard.permissions));
+          }
+          
+          console.log('User role:', result.user.role);
+          
+          // Navigate based on user role
+          const dashboardRoute = roleRoutes[result.user.role];
+          if (dashboardRoute) {
+            navigate(dashboardRoute);
           } else {
-            localStorage.removeItem('userRole');
-            navigate('/');
+            // Fallback to redirect_url from response or home
+            navigate(result.redirect_url || '/');
           }
         } else {
           setErrorMessage(result.message || 'Login failed');
@@ -47,9 +74,13 @@ export default function Login() {
         }
       })
       .catch(err => {
+        console.error('Login error:', err);
         setErrorMessage('Error: ' + err.message);
         setShowError(true);
         setTimeout(() => setShowError(false), 3000);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -86,6 +117,7 @@ export default function Login() {
                   required
                   value={email}
                   onChange={e => setEmail(e.target.value)}
+                  disabled={loading}
                 />
               </div>
               <div className="login-field">
@@ -98,9 +130,12 @@ export default function Login() {
                   required
                   value={password}
                   onChange={e => setPassword(e.target.value)}
+                  disabled={loading}
                 />
               </div>
-              <button type="submit" className="login-btn">Login</button>
+              <button type="submit" className="login-btn" disabled={loading}>
+                {loading ? 'Logging in...' : 'Login'}
+              </button>
               <div className="login-links">
                 <span className="forgot-link">
                   <a href="/forgot-password">Forgot Password?</a>

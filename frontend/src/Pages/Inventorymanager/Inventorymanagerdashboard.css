@@ -1,0 +1,401 @@
+/* Order Manager Dashboard Layout */
+.ordermanager-dashboard-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  /* Add padding-top to account for fixed navbar */
+  padding-top: 64px;
+  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e8 100%);
+}
+
+.ordermanager-dashboard-content {
+  margin-left: 280px;
+  margin-top: 0;
+  min-height: calc(100vh - 64px);
+  width: calc(100% - 280px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent;
+  position: relative;
+  top: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+
+/* Remove any default margins and padding from child containers */
+.ordermanager-dashboard-content > * {
+  margin: 0;
+  padding: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .ordermanager-dashboard-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+  }
+}
+
+@media (max-width: 768px) {
+  .ordermanager-dashboard-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+}
+
+@media (max-width: 480px) {
+  .ordermanager-dashboard-content {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+}
+
+/* Common page wrapper for all order manager pages */
+.ordermanager-page-wrapper {
+  padding: 0;
+  min-height: calc(100vh - 64px);
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  background: transparent;
+}
+
+.ordermanager-page-container {
+  background: white;
+  padding: 40px;
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  position: relative;
+  z-index: 10;
+  min-height: calc(100vh - 64px);
+  border-left: 4px solid #2e7d32;
+}
+
+.ordermanager-page-container h1 {
+  color: #2e7d32;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-align: center;
+  padding-top: 0;
+  position: relative;
+}
+
+.ordermanager-page-container h1::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+.ordermanager-page-container p {
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Order Manager specific styling for cards and components */
+.ordermanager-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
+  transition: all 0.3s ease;
+}
+
+.ordermanager-card:hover {
+  box-shadow: 0 8px 25px rgba(46, 125, 50, 0.15);
+  transform: translateY(-2px);
+}
+
+.ordermanager-card-header {
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 12px 12px 0 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.ordermanager-card-body {
+  padding: 25px;
+}
+
+/* Button styles for Order Manager */
+.ordermanager-btn {
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ordermanager-btn:hover {
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+.ordermanager-btn.secondary {
+  background: transparent;
+  color: #2e7d32;
+  border: 2px solid #2e7d32;
+}
+
+.ordermanager-btn.secondary:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+.ordermanager-btn.danger {
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+}
+
+.ordermanager-btn.warning {
+  background: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+}
+
+.ordermanager-btn.info {
+  background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+}
+
+/* Form styles for Order Manager */
+.ordermanager-form-group {
+  margin-bottom: 20px;
+}
+
+.ordermanager-form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #2e7d32;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.ordermanager-form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid rgba(46, 125, 50, 0.2);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.ordermanager-form-control:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+}
+
+/* Table styles for Order Manager */
+.ordermanager-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.1);
+}
+
+.ordermanager-table th {
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ordermanager-table td {
+  padding: 15px;
+  border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+  color: #333;
+}
+
+.ordermanager-table tr:hover {
+  background: rgba(46, 125, 50, 0.05);
+}
+
+/* Status badges for Order Manager */
+.ordermanager-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ordermanager-badge.success {
+  background: #e8f5e8;
+  color: #2e7d32;
+}
+
+.ordermanager-badge.warning {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.ordermanager-badge.danger {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.ordermanager-badge.info {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+/* Loading and Empty states */
+.ordermanager-loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.ordermanager-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e8f5e8;
+  border-top: 4px solid #2e7d32;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.ordermanager-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.ordermanager-empty-state h3 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+/* Responsive page containers */
+@media (max-width: 768px) {
+  .ordermanager-page-wrapper {
+    padding: 0;
+  }
+  
+  .ordermanager-page-container {
+    padding: 30px 20px;
+  }
+  
+  .ordermanager-page-container h1 {
+    font-size: 2rem;
+  }
+  
+  .ordermanager-table {
+    font-size: 0.9rem;
+  }
+  
+  .ordermanager-table th,
+  .ordermanager-table td {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ordermanager-page-container h1 {
+    font-size: 1.8rem;
+  }
+  
+  .ordermanager-page-container p {
+    font-size: 1rem;
+  }
+  
+  .ordermanager-btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  .ordermanager-table {
+    font-size: 0.8rem;
+  }
+  
+  .ordermanager-table th,
+  .ordermanager-table td {
+    padding: 8px;
+  }
+}
+
+/* Remove any potential gaps or margins */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Animation classes */
+.ordermanager-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Notification styles */
+.ordermanager-notification {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 16px 20px;
+  border-left: 4px solid #2e7d32;
+  z-index: 1000;
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

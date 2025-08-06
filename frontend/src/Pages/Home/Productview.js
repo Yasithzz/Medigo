@@ -3,6 +3,14 @@ import './Productview.css';
 import Navbar from '../../Components/Navbar';
 import Footer from '../../Components/Footer';
 
+// Hero images array like in Home.js
+const heroImages = [
+  '/images/img1.jpg',
+  '/images/img2.jpg',
+  '/images/img3.jpg',
+  '/images/img4.jpg'
+];
+
 export default function Productview() {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
@@ -10,6 +18,20 @@ export default function Productview() {
   const [error, setError] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [categories, setCategories] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  // State for rotating hero image
+  const [heroImg, setHeroImg] = useState(heroImages[0]);
+
+  // useEffect for rotating background
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setHeroImg(prev => {
+        const idx = heroImages.indexOf(prev);
+        return heroImages[(idx + 1) % heroImages.length];
+      });
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     // Fetch products from your PHP backend
@@ -40,42 +62,78 @@ export default function Productview() {
       });
   }, []);
 
-  // Filter products based on selected category
+  // Filter products based on selected category and search term
   const handleCategoryFilter = (category) => {
     setSelectedCategory(category);
-    if (category === 'all') {
-      setFilteredProducts(products);
-    } else {
-      const filtered = products.filter(product => 
+    filterProducts(category, searchTerm);
+  };
+
+  const handleSearch = (search) => {
+    setSearchTerm(search);
+    filterProducts(selectedCategory, search);
+  };
+
+  const filterProducts = (category, search) => {
+    let filtered = products;
+    
+    // Filter by category
+    if (category !== 'all') {
+      filtered = filtered.filter(product => 
         product.category.toLowerCase() === category.toLowerCase()
       );
-      setFilteredProducts(filtered);
     }
+    
+    // Filter by search term
+    if (search) {
+      filtered = filtered.filter(product => 
+        product.name.toLowerCase().includes(search.toLowerCase()) ||
+        product.description.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+    
+    setFilteredProducts(filtered);
   };
 
   return (
-    <div>
-      <Navbar/>
-      <div style={{
-        position: 'relative',
-        minHeight: '100vh',
-        backgroundImage: "url('/images/imghome.jpg')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        overflow: 'hidden'
-      }}>
-        <div className="home-bg-overlay"></div>
-        <div className='content'>
+    <div className="productview-root">
+      <Navbar />
 
-          <div className="product-list-container">
-            <h2 className="product-list-title">Product List</h2>
+      {/* Hero Section with rotating background */}
+      <section 
+        className="productview-hero-section"
+        style={{
+          backgroundImage: `linear-gradient(rgba(25,118,210,0.4),rgba(0,0,0,0.3)), url('${heroImg}')`
+        }}
+      >
+        <div className="productview-hero-overlay"></div>
+        <div className="productview-hero-content">
+          <h1 className="productview-hero-title">
+            Pharmaceutical <span className="brand-accent">Products</span>
+          </h1>
+          <p className="productview-hero-subtitle">
+            Quality medications and healthcare products for professionals
+          </p>
+        </div>
+      </section>
+
+      {/* Filters Section */}
+      <section className="productview-filters-section">
+        <div className="productview-container">
+          <div className="filters-content glass">
+            <div className="search-container">
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchTerm}
+                onChange={(e) => handleSearch(e.target.value)}
+                className="search-input"
+              />
+              <div className="search-icon">🔍</div>
+            </div>
             
-            {/* Category Filter */}
-            <div className="filter-container">
-              <label htmlFor="category-filter" className="filter-label">Filter by Category:</label>
+            <div className="category-filter-container">
+              <label className="filter-label">Category:</label>
               <select 
-                id="category-filter"
                 value={selectedCategory} 
                 onChange={(e) => handleCategoryFilter(e.target.value)}
                 className="category-filter"
@@ -87,37 +145,88 @@ export default function Productview() {
                   </option>
                 ))}
               </select>
-              <span className="product-count">
-                Showing {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''}
-              </span>
             </div>
             
-            {loading && <p className="loading-message">Loading products...</p>}
-            {error && <p className="error-message">Error: {error}</p>}
-            <div className="product-list">
-              {filteredProducts.map(product => (
-                <div className="product-card" key={product.product_id}>
-                  <img 
-                    src={product.image_url || '/images/default-product.jpg'} 
-                    alt={product.name} 
-                    className="product-image" 
-                  />
-                  <h3 className="product-name">{product.name}</h3>
-                  <p className="product-desc">{product.description}</p>
-                  <div className="product-info">
-                    <div className="product-price">Rs. {product.price}</div>
-                    <div className="product-category">{product.category}</div>
-                    <div className="product-stock">Stock Available: {product.stock_quantity}</div>
+            <div className="product-count">
+              <span>Showing {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Products Section */}
+      <section className="productview-products-section">
+        <div className="productview-container">
+          {loading && (
+            <div className="loading-container">
+              <div className="loading-spinner"></div>
+              <p className="loading-message">Loading products...</p>
+            </div>
+          )}
+          
+          {error && (
+            <div className="error-container glass">
+              <div className="error-icon">⚠️</div>
+              <p className="error-message">Error: {error}</p>
+            </div>
+          )}
+          
+          {!loading && !error && (
+            <div className="products-grid">
+              {filteredProducts.map((product, index) => (
+                <div 
+                  className="product-card" 
+                  key={product.product_id}
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="product-image-container">
+                    <img 
+                      src={product.image_url || '/images/default-product.jpg'} 
+                      alt={product.name} 
+                      className="product-image" 
+                    />
+                    <div className="product-overlay">
+                      <button className="view-details-btn">View Details</button>
+                    </div>
+                  </div>
+                  
+                  <div className="product-content">
+                    <div className="product-category-badge">{product.category}</div>
+                    <h3 className="product-name">{product.name}</h3>
+                    <p className="product-description">{product.description}</p>
                     
+                    <div className="product-info">
+                      <div className="product-price">Rs. {product.price}</div>
+                      <div className="product-stock">
+                        <span className={`stock-indicator ${product.stock_quantity > 0 ? 'in-stock' : 'out-of-stock'}`}>
+                          {product.stock_quantity > 0 ? `In Stock (${product.stock_quantity})` : 'Out of Stock'}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <button 
+                      className={`add-to-cart-btn ${product.stock_quantity > 0 ? '' : 'disabled'}`}
+                      disabled={product.stock_quantity === 0}
+                    >
+                      {product.stock_quantity > 0 ? 'Add to Cart' : 'Out of Stock'}
+                    </button>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
-
+          )}
+          
+          {!loading && !error && filteredProducts.length === 0 && (
+            <div className="no-products-container glass">
+              <div className="no-products-icon">📦</div>
+              <h3>No products found</h3>
+              <p>Try adjusting your search or filter criteria</p>
+            </div>
+          )}
         </div>
-      </div>
-      <Footer/>
+      </section>
+
+      <Footer />
     </div>
   );
 }

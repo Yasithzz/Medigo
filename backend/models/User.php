@@ -1,5 +1,4 @@
 <?php
-// filepath: c:\Users\User\Desktop\Medigo\project\Medigo\backend\models\User.php
 
 class User {
     private $conn;
@@ -50,16 +49,20 @@ class User {
             return ['success' => false, 'message' => 'Incomplete data. Please provide all required fields'];
         }
         
+        // Validate email format
+        if (!filter_var($this->email, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => 'Invalid email format'];
+        }
+        
+        // Check for duplicate email
+        if ($this->emailExists($this->email)) {
+            return ['success' => false, 'message' => 'Email already exists'];
+        }
+        
         // Validate phone number
         $clean_phone = $this->validatePhoneNumber($this->tel_no);
         if (!$clean_phone) {
-            return ['success' => false, 'message' => 'Please enter a valid 10-digit phone number'];
-        }
-        $this->tel_no = $clean_phone;
-        
-        // Check if email exists
-        if ($this->emailExists($this->email)) {
-            return ['success' => false, 'message' => 'Email already exists'];
+            return ['success' => false, 'message' => 'Phone number must be exactly 10 digits'];
         }
         
         // Hash password
@@ -72,10 +75,9 @@ class User {
         
         $sql = "INSERT INTO {$this->table} (name, email, password, address, tel_no, role) VALUES (?, ?, ?, ?, ?, ?)";
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("ssssss", $this->name, $this->email, $hashed_password, $this->address, $this->tel_no, $this->role);
+        $stmt->bind_param("ssssss", $this->name, $this->email, $hashed_password, $this->address, $clean_phone, $this->role);
         
         if ($stmt->execute()) {
-            $this->user_id = $stmt->insert_id;
             return ['success' => true, 'message' => 'User registered successfully'];
         } else {
             return ['success' => false, 'message' => 'Failed to register user'];
@@ -111,19 +113,19 @@ class User {
         return ['success' => false, 'message' => 'Invalid email or password'];
     }
     
-    // Get user by ID
+    // Get user by ID - FIXED to include role
     public function getUserById($user_id) {
-        $sql = "SELECT user_id, name as username, email, tel_no as contact_number, address FROM {$this->table} WHERE user_id = ?";
+        $sql = "SELECT user_id, name as username, email, tel_no as contact_number, address, role FROM {$this->table} WHERE user_id = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $user_id);
         $stmt->execute();
         $result = $stmt->get_result();
         
         if ($result->num_rows > 0) {
-            return ['success' => true, 'user' => $result->fetch_assoc()];
+            return $result->fetch_assoc(); // Return user data directly
         }
         
-        return ['success' => false, 'message' => 'User not found'];
+        return null; // Return null if user not found
     }
     
     // Update user profile
@@ -195,6 +197,42 @@ class User {
         }
         
         return $users;
+    }
+    
+    // Get all users with their roles - NEW METHOD
+    public function getAllUsers() {
+        $sql = "SELECT user_id, name, email, role, address, tel_no FROM {$this->table} ORDER BY user_id DESC";
+        $result = $this->conn->query($sql);
+        
+        $users = [];
+        while ($row = $result->fetch_assoc()) {
+            $users[] = $row;
+        }
+        
+        return $users;
+    }
+    
+    // Update user role - NEW METHOD
+    public function updateUserRole($user_id, $new_role) {
+        $valid_roles = ['super_admin', 'delivery_manager', 'inventory_manager', 'order_manager', 'customer'];
+        
+        if (!in_array($new_role, $valid_roles)) {
+            return ['success' => false, 'message' => 'Invalid role provided'];
+        }
+        
+        $sql = "UPDATE {$this->table} SET role = ? WHERE user_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("si", $new_role, $user_id);
+        
+        if ($stmt->execute()) {
+            if ($stmt->affected_rows > 0) {
+                return ['success' => true, 'message' => 'User role updated successfully'];
+            } else {
+                return ['success' => false, 'message' => 'User not found or no changes made'];
+            }
+        }
+        
+        return ['success' => false, 'message' => 'Failed to update user role'];
     }
 }
 ?>

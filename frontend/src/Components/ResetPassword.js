@@ -9,6 +9,7 @@ export default function ResetPassword() {
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [passwordStrength, setPasswordStrength] = useState(null);
   const [userEmail, setUserEmail] = useState('');
+  const [userInfo, setUserInfo] = useState({});
   
   const [verifyForm, setVerifyForm] = useState({
     email: '',
@@ -21,18 +22,76 @@ export default function ResetPassword() {
     confirmPassword: ''
   });
 
+  // Function to fetch latest user data from database
+  const fetchLatestUserData = async () => {
+    try {
+      const userId = localStorage.getItem('userId');
+      if (!userId) {
+        navigate('/login');
+        return;
+      }
+
+      const response = await fetch(`http://localhost/Medigo/backend/api/Admin/editProfile.php?user_id=${userId}`);
+      const data = await response.json();
+
+      if (data.success && data.user) {
+        // Update localStorage with latest data
+        localStorage.setItem('userEmail', data.user.email);
+        localStorage.setItem('userName', data.user.username);
+        
+        // Update state
+        setUserEmail(data.user.email);
+        setUserInfo(data.user);
+        setVerifyForm(prev => ({ ...prev, email: data.user.email }));
+        
+        console.log('Latest user data fetched:', data.user);
+        return data.user;
+      }
+    } catch (error) {
+      console.error('Error fetching latest user data:', error);
+    }
+    return null;
+  };
+
   useEffect(() => {
-    const email = localStorage.getItem('userEmail');
+    // Check authentication
+    const userId = localStorage.getItem('userId');
     const userName = localStorage.getItem('userName');
     
-    if (!email || !userName) {
-      navigate('/Login');
+    if (!userId || !userName) {
+      navigate('/login');
       return;
     }
     
-    setUserEmail(email);
-    setVerifyForm(prev => ({ ...prev, email: email }));
+    // Fetch latest user data when component mounts
+    fetchLatestUserData();
+    
+    // Listen for profile updates
+    const handleProfileUpdate = () => {
+      console.log('Profile update detected, fetching latest data...');
+      fetchLatestUserData();
+    };
+
+    window.addEventListener('profileUpdated', handleProfileUpdate);
+    
+    // Cleanup
+    return () => {
+      window.removeEventListener('profileUpdated', handleProfileUpdate);
+    };
   }, [navigate]);
+
+  // Also check for localStorage changes periodically (fallback)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const currentEmail = localStorage.getItem('userEmail') || '';
+      if (currentEmail !== userEmail && currentEmail) {
+        setUserEmail(currentEmail);
+        setVerifyForm(prev => ({ ...prev, email: currentEmail }));
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [userEmail]);
 
   const checkPasswordStrength = (password) => {
     const criteria = {
@@ -74,13 +133,17 @@ export default function ResetPassword() {
     setIsLoading(true);
 
     try {
+      // Fetch latest email before sending verification code
+      const latestUser = await fetchLatestUserData();
+      const emailToUse = latestUser ? latestUser.email : userEmail;
+
       const response = await fetch('http://localhost/Medigo/backend/api/change-password-request.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          email: userEmail
+          email: emailToUse
         })
       });
 
@@ -99,18 +162,79 @@ export default function ResetPassword() {
         alert(data.message || 'Failed to send verification code. Please try again.');
       }
     } catch (error) {
-      console.error('Error:', error);
-      alert('Network error. Please check your connection and try again.');
+      console.error('Error requesting verification code:', error);
+      alert('Error sending verification code. Please check your connection and try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleVerifySubmit = async (e) => {
-    e.preventDefault();
-    
+  const verifyCodeAndChangePassword = async () => {
     if (!verifyForm.code || verifyForm.code.length !== 6) {
-      alert('Please enter a valid 6-digit code!');
+      alert('Please enter a valid 6-digit verification code');
+      return;
+    }
+
+    if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+      alert('New passwords do not match');
+      return;
+    }
+
+    if (passwordForm.newPassword.length < 8) {
+      alert('Password must be at least 8 characters long');
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      // Fetch latest user data before changing password
+      await fetchLatestUserData();
+
+      const response = await fetch('http://localhost/Medigo/backend/api/update-user-password.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email: userEmail,
+          code: verifyForm.code,
+          currentPassword: passwordForm.currentPassword,
+          newPassword: passwordForm.newPassword
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      if (data.success) {
+        alert('Password updated successfully!');
+        setStep('verify');
+        setVerifyForm({ email: userEmail, code: '' });
+        setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+        setPasswordStrength(null);
+        
+        // Fetch latest data after password change
+        setTimeout(() => {
+          fetchLatestUserData();
+        }, 1000);
+      } else {
+        alert(data.message || 'Failed to update password. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error updating password:', error);
+      alert('Error updating password. Please check your connection and try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const verifyCode = async () => {
+    if (!verifyForm.code || verifyForm.code.length !== 6) {
+      alert('Please enter a valid 6-digit verification code');
       return;
     }
 
@@ -123,7 +247,7 @@ export default function ResetPassword() {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          email: verifyForm.email,
+          email: userEmail,
           code: verifyForm.code
         })
       });
@@ -135,311 +259,158 @@ export default function ResetPassword() {
       const data = await response.json();
 
       if (data.success) {
-        setStep('change');
+        setStep('password');
       } else {
         alert(data.message || 'Invalid verification code. Please try again.');
       }
     } catch (error) {
-      console.error('Error:', error);
-      alert('Network error. Please check your connection and try again.');
+      console.error('Error verifying code:', error);
+      alert('Error verifying code. Please check your connection and try again.');
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handlePasswordSubmit = async (e) => {
-    e.preventDefault();
-    
-    if (passwordForm.newPassword !== passwordForm.confirmPassword) {
-      alert('New passwords do not match!');
-      return;
-    }
-
-    if (passwordForm.newPassword.length < 8) {
-      alert('New password must be at least 8 characters long!');
-      return;
-    }
-
-    if (!passwordStrength || passwordStrength.percentage < 60) {
-      if (!window.confirm('Your new password is weak. Do you want to continue?')) {
-        return;
-      }
-    }
-
-    setIsLoading(true);
-
-    try {
-      console.log('Sending password update request...');
-      
-      const response = await fetch('http://localhost/Medigo/backend/api/update-user-password.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          email: verifyForm.email,
-          code: verifyForm.code,
-          current_password: passwordForm.currentPassword,
-          new_password: passwordForm.newPassword
-        })
-      });
-
-      console.log('Response status:', response.status);
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      console.log('Response data:', data);
-
-      if (data.success) {
-        setStep('success');
-        
-        setTimeout(() => {
-          navigate('/admin-dashboard');
-        }, 5000);
-      } else {
-        alert(data.message || 'Failed to change password. Please try again.');
-      }
-    } catch (error) {
-      console.error('Error:', error);
-      alert('Network error. Please check your connection and try again.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const goToDashboard = () => {
-    navigate('/admin-dashboard');
   };
 
   return (
     <div className="reset-password-container">
       <div className="reset-password-card">
         <div className="reset-password-header">
-          <h2>🔐 Change Password</h2>
-          <div className="step-indicator">
-            <div className={`step ${step === 'verify' ? 'active' : step !== 'verify' ? 'completed' : ''}`}>
-              {step !== 'verify' ? '✓' : '1'}
-            </div>
-            <div className={`step ${step === 'change' ? 'active' : step === 'success' ? 'completed' : ''}`}>
-              {step === 'success' ? '✓' : step === 'change' ? '2' : '2'}
-            </div>
-          </div>
+          <h2>Change Password</h2>
+          <p>
+            {step === 'verify' 
+              ? `We'll send a verification code to your email: ${userEmail}` 
+              : 'Enter your current password and choose a new one'
+            }
+          </p>
+          {userInfo.username && (
+            <p className="user-info">Account: {userInfo.username}</p>
+          )}
         </div>
 
-        {showSuccessMessage && (
-          <div className="success-message">
-            ✅ Verification code sent to your email! Check your inbox.
-          </div>
-        )}
-
         {step === 'verify' && (
-          <div className="reset-form">
-            <h3>Step 1: Email Verification</h3>
-            <p>For security, we need to verify your identity before changing your password.</p>
-            <p><strong>Email:</strong> {userEmail}</p>
-            
-            <div className="verification-section">
-              <button 
-                onClick={requestVerificationCode}
-                disabled={isLoading}
-                className="submit-button"
-                style={{ marginBottom: '20px' }}
-              >
-                {isLoading ? '📧 Sending...' : '📧 Send Verification Code'}
-              </button>
+          <div className="verify-section">
+            <div className="form-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                name="email"
+                value={verifyForm.email}
+                onChange={handleVerifyChange}
+                disabled
+                className="email-display"
+              />
+              <small className="email-note">
+                This is your current registered email. Update it in your profile if needed.
+              </small>
             </div>
 
-            <form onSubmit={handleVerifySubmit}>
-              <div className="form-group">
-                <label htmlFor="code">Verification Code</label>
-                <input
-                  type="text"
-                  id="code"
-                  name="code"
-                  value={verifyForm.code}
-                  onChange={handleVerifyChange}
-                  required
-                  placeholder="000000"
-                  className="form-input code-input"
-                  maxLength="6"
-                  pattern="\d{6}"
-                />
-                <small>Enter the 6-digit code sent to your email</small>
-              </div>
+            <div className="form-group">
+              <label>Verification Code</label>
+              <input
+                type="text"
+                name="code"
+                value={verifyForm.code}
+                onChange={handleVerifyChange}
+                placeholder="Enter 6-digit code"
+                maxLength="6"
+                className="verification-input"
+              />
+            </div>
 
-              <div className="form-actions">
+            <div className="button-group">
+              <button 
+                onClick={requestVerificationCode} 
+                disabled={isLoading}
+                className="send-code-btn"
+              >
+                {isLoading ? 'Sending...' : 'Send Verification Code'}
+              </button>
+              
+              {verifyForm.code && (
                 <button 
-                  type="button" 
-                  onClick={() => navigate('/admin-dashboard')}
-                  className="back-button"
+                  onClick={verifyCode} 
+                  disabled={isLoading}
+                  className="verify-btn"
                 >
-                  ← Cancel
+                  {isLoading ? 'Verifying...' : 'Verify Code'}
                 </button>
-                <button 
-                  type="submit" 
-                  disabled={isLoading || verifyForm.code.length !== 6}
-                  className="submit-button"
-                >
-                  {isLoading ? '🔍 Verifying...' : '🔍 Verify Code'}
-                </button>
+              )}
+            </div>
+
+            {showSuccessMessage && (
+              <div className="success-message">
+                Verification code sent to {userEmail}
               </div>
-            </form>
+            )}
           </div>
         )}
 
-        {step === 'change' && (
-          <form onSubmit={handlePasswordSubmit} className="reset-form">
-            <h3>Step 2: Update Your Password</h3>
-            <p>Enter your current password and create a new secure password.</p>
-            
+        {step === 'password' && (
+          <div className="password-section">
             <div className="form-group">
-              <label htmlFor="currentPassword">Current Password</label>
+              <label>Current Password</label>
               <input
                 type="password"
-                id="currentPassword"
                 name="currentPassword"
                 value={passwordForm.currentPassword}
                 onChange={handlePasswordChange}
-                required
                 placeholder="Enter your current password"
-                className="form-input"
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="newPassword">New Password</label>
-              <div className="password-input-container">
-                <input
-                  type="password"
-                  id="newPassword"
-                  name="newPassword"
-                  value={passwordForm.newPassword}
-                  onChange={handlePasswordChange}
-                  required
-                  placeholder="Enter new password"
-                  className="form-input"
-                  minLength="8"
-                />
-                {passwordForm.newPassword && passwordStrength && passwordStrength.percentage >= 60 && (
-                  <span className="password-check">✓</span>
-                )}
-              </div>
-              {passwordStrength && passwordForm.newPassword && (
+              <label>New Password</label>
+              <input
+                type="password"
+                name="newPassword"
+                value={passwordForm.newPassword}
+                onChange={handlePasswordChange}
+                placeholder="Enter new password (min 8 characters)"
+              />
+              {passwordStrength && (
                 <div className="password-strength">
                   <div className="strength-bar">
                     <div 
                       className="strength-fill" 
                       style={{ 
-                        width: `${passwordStrength.percentage}%`, 
+                        width: `${passwordStrength.percentage}%`,
                         backgroundColor: passwordStrength.color 
                       }}
                     ></div>
                   </div>
                   <span style={{ color: passwordStrength.color }}>
-                    Password Strength: {passwordStrength.text}
-                    {passwordStrength.percentage >= 60 && ' ✓'}
+                    {passwordStrength.text}
                   </span>
                 </div>
               )}
             </div>
 
             <div className="form-group">
-              <label htmlFor="confirmPassword">Confirm New Password</label>
-              <div className="password-input-container">
-                <input
-                  type="password"
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  value={passwordForm.confirmPassword}
-                  onChange={handlePasswordChange}
-                  required
-                  placeholder="Confirm new password"
-                  className="form-input"
-                />
-                {passwordForm.confirmPassword && passwordForm.newPassword === passwordForm.confirmPassword && (
-                  <span className="password-check">✓</span>
-                )}
-              </div>
-              {passwordForm.confirmPassword && (
-                <small className={passwordForm.newPassword === passwordForm.confirmPassword ? 'match' : 'no-match'}>
-                  {passwordForm.newPassword === passwordForm.confirmPassword ? '✅ Passwords match' : '❌ Passwords do not match'}
-                </small>
-              )}
+              <label>Confirm New Password</label>
+              <input
+                type="password"
+                name="confirmPassword"
+                value={passwordForm.confirmPassword}
+                onChange={handlePasswordChange}
+                placeholder="Confirm your new password"
+              />
             </div>
 
-            <div className="password-requirements">
-              <p><strong>Password Requirements:</strong></p>
-              <ul>
-                <li className={passwordForm.newPassword.length >= 8 ? 'met' : ''}>
-                  {passwordForm.newPassword.length >= 8 ? '✓' : '○'} At least 8 characters
-                </li>
-                <li className={/[A-Z]/.test(passwordForm.newPassword) ? 'met' : ''}>
-                  {/[A-Z]/.test(passwordForm.newPassword) ? '✓' : '○'} One uppercase letter
-                </li>
-                <li className={/[a-z]/.test(passwordForm.newPassword) ? 'met' : ''}>
-                  {/[a-z]/.test(passwordForm.newPassword) ? '✓' : '○'} One lowercase letter
-                </li>
-                <li className={/[0-9]/.test(passwordForm.newPassword) ? 'met' : ''}>
-                  {/[0-9]/.test(passwordForm.newPassword) ? '✓' : '○'} One number
-                </li>
-              </ul>
-            </div>
-
-            <div className="form-actions">
+            <div className="button-group">
               <button 
-                type="button" 
-                onClick={() => setStep('verify')}
-                className="back-button"
+                onClick={() => setStep('verify')} 
+                className="back-btn"
               >
-                ← Back
+                Back
               </button>
               <button 
-                type="submit" 
-                disabled={isLoading || passwordForm.newPassword !== passwordForm.confirmPassword}
-                className="submit-button"
+                onClick={verifyCodeAndChangePassword} 
+                disabled={isLoading}
+                className="update-password-btn"
               >
-                {isLoading ? '🔄 Updating...' : '🔄 Update Password'}
+                {isLoading ? 'Updating...' : 'Update Password'}
               </button>
             </div>
-          </form>
-        )}
-
-        {step === 'success' && (
-          <div className="success-screen">
-            <div className="success-animation">
-              <div className="checkmark-container">
-                <div className="checkmark">✓</div>
-              </div>
-            </div>
-            <h3>Password Updated Successfully! ✓</h3>
-            <p>Your password has been updated in the user table successfully.</p>
-            <div className="success-details">
-              <div className="success-item">
-                ✓ Password updated in user table
-              </div>
-              <div className="success-item">
-                ✓ Account security enhanced
-              </div>
-              <div className="success-item">
-                ✓ Session remains active
-              </div>
-            </div>
-            <div className="success-actions">
-              <button 
-                onClick={goToDashboard}
-                className="success-button"
-              >
-                ✓ Return to Dashboard
-              </button>
-            </div>
-            <p className="auto-redirect">
-              Redirecting to dashboard in 5 seconds...
-            </p>
           </div>
         )}
       </div>

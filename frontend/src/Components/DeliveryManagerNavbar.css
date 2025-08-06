@@ -1,0 +1,191 @@
+/* filepath: c:\Users\User\Desktop\Medigo\project\Medigo\frontend\src\Components\DeliveryManagerNavbar.css */
+.delivery-manager-navbar {
+  background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  box-shadow: 0 4px 12px rgba(26, 35, 50, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.delivery-manager-navbar-brand {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ff6b35;
+  letter-spacing: 1px;
+}
+
+.delivery-manager-navbar-badge {
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+.delivery-manager-navbar-nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.delivery-manager-navbar-btn {
+  background: transparent;
+  border: 2px solid #ff6b35;
+  color: #ff6b35;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.delivery-manager-navbar-btn:hover {
+  background: #ff6b35;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+.delivery-manager-navbar-profile {
+  position: relative;
+}
+
+.delivery-manager-navbar-profile-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+.delivery-manager-navbar-profile-btn:hover {
+  background: rgba(255, 107, 53, 0.1);
+}
+
+.delivery-manager-navbar-profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delivery-manager-navbar-profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.delivery-manager-navbar-profile-name {
+  color: #ff6b35;
+  font-weight: bold;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.delivery-manager-navbar-profile-role {
+  color: #ffffff;
+  font-size: 0.8rem;
+  opacity: 0.9;
+  line-height: 1.2;
+}
+
+.delivery-manager-navbar-profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(26, 35, 50, 0.3);
+  overflow: hidden;
+  min-width: 200px;
+  z-index: 1001;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(26, 35, 50, 0.1);
+}
+
+.delivery-manager-navbar-profile-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem;
+  color: #1a2332;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(26, 35, 50, 0.05);
+}
+
+.delivery-manager-navbar-profile-menu a:last-child {
+  border-bottom: none;
+}
+
+.delivery-manager-navbar-profile-menu a:hover {
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: white;
+}
+
+.delivery-manager-navbar-profile-menu a svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.8;
+}
+
+.delivery-manager-navbar-profile-menu a:hover svg {
+  opacity: 1;
+}
+
+.delivery-manager-navbar-profile-menu a span {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .delivery-manager-navbar {
+    padding: 0 1rem;
+    height: 60px;
+  }
+  
+  .delivery-manager-navbar-brand {
+    font-size: 1.4rem;
+  }
+  
+  .delivery-manager-navbar-nav {
+    gap: 0.5rem;
+  }
+  
+  .delivery-manager-navbar-btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .delivery-manager-navbar-profile-info {
+    display: none;
+  }
+  
+  .delivery-manager-navbar-profile-menu {
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .delivery-manager-navbar-nav {
+    display: none;
+  }
+  
+  .delivery-manager-navbar {
+    justify-content: space-between;
+  }
+}

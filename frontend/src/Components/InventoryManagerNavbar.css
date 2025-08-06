@@ -1,0 +1,149 @@
+/* filepath: c:\Users\User\Desktop\Medigo\project\Medigo\frontend\src\Components\InventoryManagerNavbar.css */
+.inventorymanager-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #ff8f00 0%, #f57c00 100%);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1000;
+}
+
+.inventorymanager-navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inventorymanager-navbar-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.inventorymanager-navbar-profile {
+  position: relative;
+}
+
+.inventorymanager-navbar-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.inventorymanager-navbar-profile-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.inventorymanager-navbar-profile-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.inventorymanager-navbar-profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.inventorymanager-navbar-profile-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.inventorymanager-navbar-profile-role {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.inventorymanager-navbar-profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0;
+  min-width: 200px;
+  z-index: 1001;
+  margin-top: 0.5rem;
+}
+
+.inventorymanager-navbar-profile-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  font-size: 0.875rem;
+}
+
+.inventorymanager-navbar-profile-menu a:hover {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.inventorymanager-navbar-profile-menu a svg {
+  color: #f57c00;
+  flex-shrink: 0;
+}
+
+.inventorymanager-navbar-profile-menu a:hover svg {
+  color: #f57c00;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .inventorymanager-navbar {
+    padding: 1rem;
+  }
+
+  .inventorymanager-navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  .inventorymanager-navbar-badge {
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+  }
+
+  .inventorymanager-navbar-profile-info {
+    display: none;
+  }
+
+  .inventorymanager-navbar-profile-menu {
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .inventorymanager-navbar {
+    padding: 0.75rem;
+  }
+
+  .inventorymanager-navbar-brand {
+    font-size: 1rem;
+  }
+
+  .inventorymanager-navbar-profile-menu {
+    right: -1rem;
+    min-width: 160px;
+  }
+}

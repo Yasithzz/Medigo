@@ -1,5 +1,4 @@
 <?php
-// filepath: c:\Users\User\Desktop\Medigo\project\Medigo\backend\controllers\UserController.php
 
 require_once __DIR__ . '/BaseController.php';
 require_once __DIR__ . '/../models/User.php';
@@ -15,15 +14,21 @@ class UserController extends BaseController {
     public function getProfile() {
         if (!isset($_GET['user_id'])) {
             $this->sendError('User ID is required', 400);
+            return;
         }
         
         $user_id = intval($_GET['user_id']);
-        $result = $this->user->getUserById($user_id);
+        $userData = $this->user->getUserById($user_id);
         
-        if ($result['success']) {
-            $this->sendResponse($result, 200);
+        if ($userData) {
+            $response = [
+                'success' => true,
+                'message' => 'Profile loaded successfully',
+                'user' => $userData
+            ];
+            $this->sendResponse($response, 200);
         } else {
-            $this->sendError($result['message'], 404);
+            $this->sendError('User not found', 404);
         }
     }
     
@@ -32,6 +37,7 @@ class UserController extends BaseController {
         
         if (!isset($data['user_id'])) {
             $this->sendError('User ID is required', 400);
+            return;
         }
         
         $user_id = intval($data['user_id']);
@@ -44,4 +50,3 @@ class UserController extends BaseController {
         }
     }
 }
-?>

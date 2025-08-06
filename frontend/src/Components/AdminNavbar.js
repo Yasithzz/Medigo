@@ -43,7 +43,7 @@ export default function AdminNavbar() {
     // Clear any other user-related data
     localStorage.clear();
     // Navigate to home page
-    navigate('/');
+    navigate('/login'); // Fixed: correct path matching Login route
   };
 
   const handleEditProfile = (e) => {

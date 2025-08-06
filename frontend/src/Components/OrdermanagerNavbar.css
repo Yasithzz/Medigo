@@ -1,0 +1,260 @@
+
+/* Order Manager Navbar Styles */
+.ordermanager-navbar {
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ordermanager-navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ordermanager-navbar-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.ordermanager-navbar-profile {
+  position: relative;
+}
+
+.ordermanager-navbar-profile-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  color: white;
+}
+
+.ordermanager-navbar-profile-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.ordermanager-navbar-profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.ordermanager-navbar-profile-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.ordermanager-navbar-profile-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+  line-height: 1.2;
+}
+
+.ordermanager-navbar-profile-role {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.ordermanager-navbar-profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  min-width: 220px;
+  overflow: hidden;
+  z-index: 1001;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ordermanager-navbar-profile-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.ordermanager-navbar-profile-menu a:last-child {
+  border-bottom: none;
+}
+
+.ordermanager-navbar-profile-menu a:hover {
+  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+  color: #2e7d32;
+  padding-left: 22px;
+}
+
+.ordermanager-navbar-profile-menu a svg {
+  color: #2e7d32;
+  transition: transform 0.2s ease;
+}
+
+.ordermanager-navbar-profile-menu a:hover svg {
+  transform: scale(1.1);
+}
+
+/* Special styling for specific menu items */
+.ordermanager-navbar-profile-menu a[href="#inventory"]:hover {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  color: #f57c00;
+}
+
+.ordermanager-navbar-profile-menu a[href="#inventory"]:hover svg {
+  color: #f57c00;
+}
+
+.ordermanager-navbar-profile-menu a[href="#manage-products"]:hover {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  color: #1976d2;
+}
+
+.ordermanager-navbar-profile-menu a[href="#manage-products"]:hover svg {
+  color: #1976d2;
+}
+
+.ordermanager-navbar-profile-menu a[href="#orders"]:hover {
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  color: #7b1fa2;
+}
+
+.ordermanager-navbar-profile-menu a[href="#orders"]:hover svg {
+  color: #7b1fa2;
+}
+
+.ordermanager-navbar-profile-menu a[href="#reports"]:hover {
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+  color: #c2185b;
+}
+
+.ordermanager-navbar-profile-menu a[href="#reports"]:hover svg {
+  color: #c2185b;
+}
+
+.ordermanager-navbar-profile-menu a[href="#logout"]:hover {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  color: #d32f2f;
+}
+
+.ordermanager-navbar-profile-menu a[href="#logout"]:hover svg {
+  color: #d32f2f;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ordermanager-navbar {
+    padding: 10px 16px;
+  }
+
+  .ordermanager-navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .ordermanager-navbar-badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+
+  .ordermanager-navbar-profile-btn {
+    padding: 6px 12px;
+    gap: 8px;
+  }
+
+  .ordermanager-navbar-profile-info {
+    display: none;
+  }
+
+  .ordermanager-navbar-profile-menu {
+    min-width: 200px;
+    right: -10px;
+  }
+
+  .ordermanager-navbar-profile-menu a {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ordermanager-navbar-brand {
+    font-size: 1rem;
+  }
+
+  .ordermanager-navbar-badge {
+    display: none;
+  }
+
+  .ordermanager-navbar-profile-menu {
+    right: -20px;
+    min-width: 180px;
+  }
+}
+
+/* Loading state */
+.ordermanager-navbar-profile-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Focus states for accessibility */
+.ordermanager-navbar-profile-btn:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.ordermanager-navbar-profile-menu a:focus {
+  outline: 2px solid #2e7d32;
+  outline-offset: -2px;
+}
