@@ -70,14 +70,14 @@ export default function Login() {
         } else {
           setErrorMessage(result.message || 'Login failed');
           setShowError(true);
-          setTimeout(() => setShowError(false), 3000);
+          setTimeout(() => setShowError(false), 5000);
         }
       })
       .catch(err => {
         console.error('Login error:', err);
-        setErrorMessage('Error: ' + err.message);
+        setErrorMessage(err.message);
         setShowError(true);
-        setTimeout(() => setShowError(false), 3000);
+        setTimeout(() => setShowError(false), 5000);
       })
       .finally(() => {
         setLoading(false);
@@ -100,8 +100,16 @@ export default function Login() {
         <div className='content'>
           {showError && (
             <div className="error-popup">
-              <span className="error-message">{errorMessage}</span>
-              <button className="error-close" onClick={() => setShowError(false)}>×</button>
+              <div className="error-icon">
+                ⚠️
+              </div>
+              <div className="error-content">
+                <div className="error-title">Login Failed</div>
+                <div className="error-message">{errorMessage}</div>
+              </div>
+              <button className="error-close" onClick={() => setShowError(false)}>
+                ×
+              </button>
             </div>
           )}
           <div className="login-content">

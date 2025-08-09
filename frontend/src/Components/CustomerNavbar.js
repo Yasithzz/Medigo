@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './CustomerNavbar.css';
 
 export default function CustomerNavbar() {
+  // Read user info directly from localStorage
   const [user, setUser] = useState({
     name: localStorage.getItem('userName') || '',
     role: localStorage.getItem('userRole') || '',
@@ -11,6 +12,7 @@ export default function CustomerNavbar() {
   const menuRef = useRef(null);
   const navigate = useNavigate();
 
+  // No need to fetch from backend, just use localStorage
   useEffect(() => {
     const name = localStorage.getItem('userName') || '';
     const role = localStorage.getItem('userRole') || '';
@@ -33,14 +35,27 @@ export default function CustomerNavbar() {
 
   const handleLogout = (e) => {
     e.preventDefault();
+    // Clear all user session data from localStorage
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('userRole');
+    localStorage.removeItem('login_token');
+    // Clear any other user-related data
     localStorage.clear();
+    // Navigate to login page
     navigate('/login');
   };
 
-  const handleProfile = (e) => {
+  const handleEditProfile = (e) => {
     e.preventDefault();
-    setMenuOpen(false);
-    navigate('/customer-dashboard/profile');
+    setMenuOpen(false); // Close the menu
+    navigate('/customer-dashboard/editprofile'); // Navigate to customer edit profile page
+  };
+
+  const handleChangePassword = (e) => {
+    e.preventDefault();
+    setMenuOpen(false); // Close the menu
+    navigate('/customer-dashboard/reset-password'); // Navigate to customer password change
   };
 
   const handleOrders = (e) => {
@@ -59,6 +74,13 @@ export default function CustomerNavbar() {
     e.preventDefault();
     setMenuOpen(false);
     navigate('/customer-dashboard/track-order');
+  };
+
+  const handleNotifications = (e) => {
+    e.preventDefault();
+    setMenuOpen(false); // Close the menu
+    // You can add notifications functionality here later
+    alert('Notifications feature coming soon!');
   };
 
   return (
@@ -87,6 +109,12 @@ export default function CustomerNavbar() {
         </button>
         {menuOpen && (
           <div className="customer-navbar-profile-menu">
+            <a href="#notifications" onClick={handleNotifications}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/>
+              </svg>
+              <span>Notifications</span>
+            </a>
             <a href="#orders" onClick={handleOrders}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M19 7h-2V6a3 3 0 0 0-6 0v1H9a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1zM13 6a1 1 0 0 1 2 0v1h-2V6zm5 13a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h2v1a1 1 0 0 0 2 0V9h2v10z" fill="currentColor"/>
@@ -105,11 +133,17 @@ export default function CustomerNavbar() {
               </svg>
               <span>Track Order</span>
             </a>
-            <a href="#profile" onClick={handleProfile}>
+            <a href="#editprofile" onClick={handleEditProfile}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
               </svg>
-              <span>My Profile</span>
+              <span>Edit Profile</span>
+            </a>
+            <a href="#passwordchange" onClick={handleChangePassword}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" fill="currentColor"/>
+              </svg>
+              <span>Change Password</span>
             </a>
             <a href="#logout" onClick={handleLogout}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

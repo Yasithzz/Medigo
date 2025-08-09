@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Productview.css';
 import Navbar from '../../Components/Navbar';
 import Footer from '../../Components/Footer';
@@ -21,6 +22,8 @@ export default function Productview() {
   const [searchTerm, setSearchTerm] = useState('');
   // State for rotating hero image
   const [heroImg, setHeroImg] = useState(heroImages[0]);
+  
+  const navigate = useNavigate();
 
   // useEffect for rotating background
   useEffect(() => {
@@ -94,6 +97,33 @@ export default function Productview() {
     setFilteredProducts(filtered);
   };
 
+  // Handle add to cart - redirect to login
+  const handleAddToCart = (product) => {
+    // Store the product info in localStorage so user can continue after login
+    localStorage.setItem('pendingCartItem', JSON.stringify({
+      product_id: product.product_id,
+      name: product.name,
+      price: product.price,
+      image_url: product.image_url,
+      returnUrl: '/Productview'
+    }));
+    
+    // Navigate to login page
+    navigate('/login');
+  };
+
+  // Handle view details
+  const handleViewDetails = (product) => {
+    // Store product info and redirect to login for detailed view
+    localStorage.setItem('pendingProductView', JSON.stringify({
+      product_id: product.product_id,
+      returnUrl: '/Productview'
+    }));
+    
+    // Navigate to login page
+    navigate('/login');
+  };
+
   return (
     <div className="productview-root">
       <Navbar />
@@ -112,6 +142,10 @@ export default function Productview() {
           </h1>
           <p className="productview-hero-subtitle">
             Quality medications and healthcare products for professionals
+          </p>
+          <p className="productview-login-notice">
+            <span className="login-notice-icon">🔐</span>
+            Please login to add products to cart and view detailed information
           </p>
         </div>
       </section>
@@ -186,7 +220,12 @@ export default function Productview() {
                       className="product-image" 
                     />
                     <div className="product-overlay">
-                      <button className="view-details-btn">View Details</button>
+                      <button 
+                        className="view-details-btn"
+                        onClick={() => handleViewDetails(product)}
+                      >
+                        View Details
+                      </button>
                     </div>
                   </div>
                   
@@ -207,6 +246,7 @@ export default function Productview() {
                     <button 
                       className={`add-to-cart-btn ${product.stock_quantity > 0 ? '' : 'disabled'}`}
                       disabled={product.stock_quantity === 0}
+                      onClick={() => product.stock_quantity > 0 && handleAddToCart(product)}
                     >
                       {product.stock_quantity > 0 ? 'Add to Cart' : 'Out of Stock'}
                     </button>

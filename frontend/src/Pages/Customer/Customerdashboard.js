@@ -1,5 +1,6 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
+import CustomerNavbar from '../../Components/CustomerNavbar'; // Import the proper CustomerNavbar
 import './Customerdashboard.css';
 
 export default function CustomerDashboard() {
@@ -19,66 +20,27 @@ export default function CustomerDashboard() {
   );
 }
 
-// Simple navbar component
-function CustomerNavbar() {
-  const userName = localStorage.getItem('userName') || 'Customer';
-  const userRole = localStorage.getItem('userRole') || 'customer';
-  
-  const handleLogout = () => {
-    localStorage.clear();
-    window.location.href = '/';
-  };
-
-  return (
-    <nav style={{
-      background: 'linear-gradient(135deg, #00acc1 0%, #00838f 100%)',
-      padding: '12px 24px',
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      color: 'white',
-      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)'
-    }}>
-      <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>
-        Medigo <span style={{ fontSize: '0.8rem', background: 'rgba(255,255,255,0.2)', padding: '4px 8px', borderRadius: '12px' }}>Customer</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-        <span>Welcome, {userName}</span>
-        <button 
-          onClick={handleLogout}
-          style={{
-            background: 'rgba(255,255,255,0.2)',
-            border: '1px solid rgba(255,255,255,0.3)',
-            color: 'white',
-            padding: '8px 16px',
-            borderRadius: '20px',
-            cursor: 'pointer'
-          }}
-        >
-          Logout
-        </button>
-      </div>
-    </nav>
-  );
-}
-
 // Placeholder components
 function CustomerHome() {
   return (
     <div style={{ padding: '20px' }}>
       <h1>Customer Dashboard</h1>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginTop: '20px' }}>
-        <div style={{ background: '#f5f5f5', padding: '20px', borderRadius: '8px', textAlign: 'center' }}>
-          <h3>My Orders</h3>
-          <p>View your order history</p>
+        <div style={{ background: '#e0f7fa', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '1px solid #00acc1' }}>
+          <h3 style={{ color: '#00acc1' }}>My Orders</h3>
+          <p>View and track your orders</p>
         </div>
-        <div style={{ background: '#f5f5f5', padding: '20px', borderRadius: '8px', textAlign: 'center' }}>
-          <h3>Products</h3>
+        <div style={{ background: '#e0f7fa', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '1px solid #00acc1' }}>
+          <h3 style={{ color: '#00acc1' }}>Products</h3>
           <p>Browse available products</p>
         </div>
-        <div style={{ background: '#f5f5f5', padding: '20px', borderRadius: '8px', textAlign: 'center' }}>
-          <h3>Track Order</h3>
+        <div style={{ background: '#e0f7fa', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '1px solid #00acc1' }}>
+          <h3 style={{ color: '#00acc1' }}>Track Order</h3>
           <p>Track your current orders</p>
+        </div>
+        <div style={{ background: '#e0f7fa', padding: '20px', borderRadius: '8px', textAlign: 'center', border: '1px solid #00acc1' }}>
+          <h3 style={{ color: '#00acc1' }}>Profile</h3>
+          <p>Manage your profile settings</p>
         </div>
       </div>
     </div>
@@ -86,17 +48,77 @@ function CustomerHome() {
 }
 
 function CustomerOrders() {
-  return <div style={{ padding: '20px' }}><h2>My Orders</h2><p>Order history will be displayed here.</p></div>;
+  return (
+    <div style={{ padding: '20px' }}>
+      <h2 style={{ color: '#00acc1', marginBottom: '20px' }}>My Orders</h2>
+      <div style={{ background: '#e0f7fa', padding: '20px', borderRadius: '8px', border: '1px solid #00acc1' }}>
+        <p>Orders management interface here.</p>
+        <p>Features to include:</p>
+        <ul>
+          <li>View order history</li>
+          <li>Track current orders</li>
+          <li>Reorder previous items</li>
+          <li>Order status updates</li>
+          <li>Invoice downloads</li>
+        </ul>
+      </div>
+    </div>
+  );
 }
 
 function CustomerProducts() {
-  return <div style={{ padding: '20px' }}><h2>Products</h2><p>Product catalog will be displayed here.</p></div>;
+  return (
+    <div style={{ padding: '20px' }}>
+      <h2 style={{ color: '#00acc1', marginBottom: '20px' }}>Products</h2>
+      <div style={{ background: '#e0f7fa', padding: '20px', borderRadius: '8px', border: '1px solid #00acc1' }}>
+        <p>Products catalog interface here.</p>
+        <p>Features to include:</p>
+        <ul>
+          <li>Browse product catalog</li>
+          <li>Search and filter products</li>
+          <li>Add products to cart</li>
+          <li>View product details</li>
+          <li>Compare products</li>
+        </ul>
+      </div>
+    </div>
+  );
 }
 
 function CustomerProfile() {
-  return <div style={{ padding: '20px' }}><h2>My Profile</h2><p>Profile management will be displayed here.</p></div>;
+  return (
+    <div style={{ padding: '20px' }}>
+      <h2 style={{ color: '#00acc1', marginBottom: '20px' }}>My Profile</h2>
+      <div style={{ background: '#e0f7fa', padding: '20px', borderRadius: '8px', border: '1px solid #00acc1' }}>
+        <p>Profile management interface here.</p>
+        <p>Features to include:</p>
+        <ul>
+          <li>Update personal information</li>
+          <li>Change password</li>
+          <li>Manage delivery addresses</li>
+          <li>Notification preferences</li>
+          <li>Account settings</li>
+        </ul>
+      </div>
+    </div>
+  );
 }
 
 function TrackOrder() {
-  return <div style={{ padding: '20px' }}><h2>Track Order</h2><p>Order tracking will be displayed here.</p></div>;
+  return (
+    <div style={{ padding: '20px' }}>
+      <h2 style={{ color: '#00acc1', marginBottom: '20px' }}>Track Order</h2>
+      <div style={{ background: '#e0f7fa', padding: '20px', borderRadius: '8px', border: '1px solid #00acc1' }}>
+        <p>Order tracking interface here.</p>
+        <p>Features to include:</p>
+        <ul>
+          <li>Real-time order tracking</li>
+          <li>Delivery status updates</li>
+          <li>Estimated delivery time</li>
+          <li>Delivery route map</li>
+          <li>Contact delivery person</li>
+        </ul>
+      </div>
+    </div>
+  );
 }
