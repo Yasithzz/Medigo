@@ -4,14 +4,6 @@ import './Productview.css';
 import Navbar from '../../Components/Navbar';
 import Footer from '../../Components/Footer';
 
-// Hero images array like in Home.js
-const heroImages = [
-  '/images/img1.jpg',
-  '/images/img2.jpg',
-  '/images/img3.jpg',
-  '/images/img4.jpg'
-];
-
 export default function Productview() {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
@@ -20,21 +12,8 @@ export default function Productview() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [categories, setCategories] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
-  // State for rotating hero image
-  const [heroImg, setHeroImg] = useState(heroImages[0]);
   
   const navigate = useNavigate();
-
-  // useEffect for rotating background
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setHeroImg(prev => {
-        const idx = heroImages.indexOf(prev);
-        return heroImages[(idx + 1) % heroImages.length];
-      });
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     // Fetch products from your PHP backend
@@ -128,11 +107,11 @@ export default function Productview() {
     <div className="productview-root">
       <Navbar />
 
-      {/* Hero Section with rotating background */}
+      {/* Hero Section with FIXED background (no slideshow) */}
       <section 
         className="productview-hero-section"
         style={{
-          backgroundImage: `linear-gradient(rgba(25,118,210,0.4),rgba(0,0,0,0.3)), url('${heroImg}')`
+          backgroundImage: `linear-gradient(rgba(25,118,210,0.4),rgba(0,0,0,0.3)), url('/images/imghome.jpg')`
         }}
       >
         <div className="productview-hero-overlay"></div>

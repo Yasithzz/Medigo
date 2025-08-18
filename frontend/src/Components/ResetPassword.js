@@ -31,8 +31,15 @@ export default function ResetPassword() {
         return;
       }
 
+      console.log('Fetching user data for userId:', userId);
       const response = await fetch(`http://localhost/Medigo/backend/api/Admin/editProfile.php?user_id=${userId}`);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
       const data = await response.json();
+      console.log('Fetched user data:', data);
 
       if (data.success && data.user) {
         // Update localStorage with latest data
@@ -49,6 +56,15 @@ export default function ResetPassword() {
       }
     } catch (error) {
       console.error('Error fetching latest user data:', error);
+      // Fallback to localStorage data
+      const fallbackEmail = localStorage.getItem('userEmail');
+      const fallbackName = localStorage.getItem('userName');
+      
+      if (fallbackEmail) {
+        setUserEmail(fallbackEmail);
+        setVerifyForm(prev => ({ ...prev, email: fallbackEmail }));
+        setUserInfo({ username: fallbackName, email: fallbackEmail });
+      }
     }
     return null;
   };
@@ -137,6 +153,8 @@ export default function ResetPassword() {
       const latestUser = await fetchLatestUserData();
       const emailToUse = latestUser ? latestUser.email : userEmail;
 
+      console.log('Requesting verification code for email:', emailToUse);
+
       const response = await fetch('http://localhost/Medigo/backend/api/change-password-request.php', {
         method: 'POST',
         headers: {
@@ -147,11 +165,14 @@ export default function ResetPassword() {
         })
       });
 
+      console.log('Response status:', response.status);
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
+      console.log('Verification code response:', data);
 
       if (data.success) {
         setShowSuccessMessage(true);
@@ -191,6 +212,9 @@ export default function ResetPassword() {
       // Fetch latest user data before changing password
       await fetchLatestUserData();
 
+      console.log('Updating password for email:', userEmail);
+      console.log('Verification code:', verifyForm.code);
+
       const response = await fetch('http://localhost/Medigo/backend/api/update-user-password.php', {
         method: 'POST',
         headers: {
@@ -199,16 +223,21 @@ export default function ResetPassword() {
         body: JSON.stringify({
           email: userEmail,
           code: verifyForm.code,
-          currentPassword: passwordForm.currentPassword,
-          newPassword: passwordForm.newPassword
+          current_password: passwordForm.currentPassword,
+          new_password: passwordForm.newPassword
         })
       });
 
+      console.log('Update password response status:', response.status);
+
       if (!response.ok) {
+        const errorText = await response.text();
+        console.error('HTTP error response:', errorText);
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
+      console.log('Update password response:', data);
 
       if (data.success) {
         alert('Password updated successfully!');
@@ -226,7 +255,12 @@ export default function ResetPassword() {
       }
     } catch (error) {
       console.error('Error updating password:', error);
-      alert('Error updating password. Please check your connection and try again.');
+      // More detailed error message
+      if (error.message.includes('HTTP error')) {
+        alert('Server connection error. Please ensure XAMPP is running and try again.');
+      } else {
+        alert('Error updating password. Please check your connection and try again.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -241,6 +275,9 @@ export default function ResetPassword() {
     setIsLoading(true);
 
     try {
+      console.log('Verifying code for email:', userEmail);
+      console.log('Code:', verifyForm.code);
+
       const response = await fetch('http://localhost/Medigo/backend/api/verify-change-code.php', {
         method: 'POST',
         headers: {
@@ -252,11 +289,14 @@ export default function ResetPassword() {
         })
       });
 
+      console.log('Verify code response status:', response.status);
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
+      console.log('Verify code response:', data);
 
       if (data.success) {
         setStep('password');
