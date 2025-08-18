@@ -1,8 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './Pages/Home/Home';
-
- import Productview from './Pages/Home/Productview';
+import Productview from './Pages/Home/Productview';
 import Login from './Pages/Login/Login';
 import SignUp from './Pages/Login/Signup';
 import AdminDashboard from './Pages/AdminDashboard/AdminDashboard';
@@ -21,20 +20,14 @@ function App() {
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
-          {/* Removed routes for deleted pages:
-         
-          <Route path="/Services" element={<Services />} />
-          <Route path="/Aboutus" element={<Aboutus />} />
-          <Route path="/Contact" element={<Contact />} />
-          */}
-           <Route path="/Productview" element={<Productview />} />
+          <Route path="/Productview" element={<Productview />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
 
-          {/* Protected Routes */}
+          {/* Protected Routes - CORRECTED PATHS TO MATCH SIDEBAR EXPECTATIONS */}
           <Route 
-            path="/admin/*" 
+            path="/admin-dashboard/*" 
             element={
               <ProtectedRoute requiredRole="super_admin">
                 <AdminDashboard />
@@ -42,7 +35,7 @@ function App() {
             } 
           />
           <Route 
-            path="/delivery-manager/*" 
+            path="/delivery-dashboard/*" 
             element={
               <ProtectedRoute requiredRole="delivery_manager">
                 <DeliveryManagerDashboard />
@@ -50,15 +43,7 @@ function App() {
             } 
           />
           <Route 
-            path="/order-manager/*" 
-            element={
-              <ProtectedRoute requiredRole="order_manager">
-                <OrderManagerDashboard />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/inventory-manager/*" 
+            path="/inventory-dashboard/*" 
             element={
               <ProtectedRoute requiredRole="inventory_manager">
                 <InventoryManagerDashboard />
@@ -66,13 +51,24 @@ function App() {
             } 
           />
           <Route 
-            path="/customer/*" 
+            path="/order-dashboard/*" 
+            element={
+              <ProtectedRoute requiredRole="order_manager">
+                <OrderManagerDashboard />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/customer-dashboard/*" 
             element={
               <ProtectedRoute requiredRole="customer">
                 <CustomerDashboard />
               </ProtectedRoute>
             } 
           />
+
+          {/* Fallback route for unmatched paths */}
+          <Route path="*" element={<Home />} />
         </Routes>
       </div>
     </Router>

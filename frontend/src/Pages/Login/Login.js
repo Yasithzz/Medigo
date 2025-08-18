@@ -12,7 +12,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // Role-based navigation mapping
+  // Role-based navigation mapping - CORRECTED TO MATCH SIDEBAR EXPECTATIONS
   const roleRoutes = {
     'super_admin': '/admin-dashboard',
     'delivery_manager': '/delivery-dashboard',
@@ -50,6 +50,7 @@ export default function Login() {
           localStorage.setItem('userEmail', result.user.email);
           localStorage.setItem('userId', result.user.user_id);
           localStorage.setItem('login_token', result.user.login_token);
+          localStorage.setItem('isLoggedIn', 'true');
           
           // Store dashboard info
           if (result.dashboard) {
@@ -58,14 +59,16 @@ export default function Login() {
           }
           
           console.log('User role:', result.user.role);
+          console.log('Navigating to:', roleRoutes[result.user.role]);
           
           // Navigate based on user role
           const dashboardRoute = roleRoutes[result.user.role];
           if (dashboardRoute) {
-            navigate(dashboardRoute);
+            navigate(dashboardRoute, { replace: true });
           } else {
+            console.warn('Unknown role:', result.user.role);
             // Fallback to redirect_url from response or home
-            navigate(result.redirect_url || '/');
+            navigate(result.redirect_url || '/', { replace: true });
           }
         } else {
           setErrorMessage(result.message || 'Login failed');
@@ -75,7 +78,7 @@ export default function Login() {
       })
       .catch(err => {
         console.error('Login error:', err);
-        setErrorMessage(err.message);
+        setErrorMessage(err.message || 'Connection error. Please check if XAMPP is running.');
         setShowError(true);
         setTimeout(() => setShowError(false), 5000);
       })
@@ -116,6 +119,22 @@ export default function Login() {
           <div className="login-content">
             <form className="login-form" onSubmit={handleSubmit}>
               <h2 className="login-title">Login</h2>
+              
+              {/* Test Accounts Info */}
+              <div style={{
+                background: 'rgba(255,255,255,0.1)',
+                padding: '10px',
+                borderRadius: '8px',
+                marginBottom: '20px',
+                fontSize: '12px',
+                color: '#fff'
+              }}>
+                <strong>Test Accounts:</strong><br/>
+                Super Admin: admin@test.com / admin123<br/>
+                Delivery: delivery@test.com / delivery123<br/>
+                Customer: customer@test.com / customer123
+              </div>
+              
               <div className="login-field">
                 <label htmlFor="email">Email</label>
                 <input
