@@ -12,6 +12,7 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
   const [updating, setUpdating] = useState(false);
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   // Role-specific configuration
   const roleConfig = {
@@ -24,7 +25,7 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
     delivery_manager: {
       title: 'Edit Delivery Manager Profile',
       description: 'Update your personal information and delivery preferences',
-      color: '#ff6b35',
+      color: '#150b07ff',
       addressLabel: 'Delivery Address'
     },
     order_manager: {
@@ -42,7 +43,7 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
     customer: {
       title: 'Edit Customer Profile',
       description: 'Update your personal information and delivery preferences',
-      color: '#e74c3c',
+      color: '#0d3d43',
       addressLabel: 'Delivery Address'
     },
     default: {
@@ -71,13 +72,52 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
     console.log('========================');
   };
 
+  // Validation functions
+  const validateContactNumber = (contactNumber) => {
+    if (!contactNumber) return null; // Optional field
+    
+    // Remove any spaces, dashes, or other non-digit characters
+    const cleanNumber = contactNumber.replace(/\D/g, '');
+    
+    // Check if it's exactly 10 digits
+    if (cleanNumber.length !== 10) {
+      return 'Contact number must be exactly 10 digits';
+    }
+    
+    return null; // Valid - any 10-digit number is acceptable
+  };
+
+  const validateForm = () => {
+    const errors = {};
+    
+    // Validate username
+    if (!userProfile.username || userProfile.username.trim().length < 3) {
+      errors.username = 'Username must be at least 3 characters long';
+    }
+    
+    // Validate email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!userProfile.email || !emailRegex.test(userProfile.email)) {
+      errors.email = 'Please enter a valid email address';
+    }
+    
+    // Validate contact number
+    const contactError = validateContactNumber(userProfile.contact_number);
+    if (contactError) {
+      errors.contact_number = contactError;
+    }
+    
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
   const fetchUserProfile = async () => {
     try {
       const userId = localStorage.getItem('userId');
       console.log('Fetching profile for userId:', userId);
       
       if (!userId) {
-        setMessage('User not logged in. Please login again.');
+        setMessage('Please log in to access your profile.');
         setMessageType('error');
         setLoading(false);
         return;
@@ -112,7 +152,7 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
       if (!contentType || !contentType.includes('application/json')) {
         const responseText = await response.text();
         console.log('Non-JSON response:', responseText);
-        throw new Error('Server did not return JSON. Response: ' + responseText.substring(0, 200));
+        throw new Error('Server returned an invalid response. Please try again.');
       }
       
       const data = await response.json();
@@ -128,23 +168,23 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
         setMessage('');
         setMessageType('');
       } else {
-        setMessage(data.message || 'Failed to load profile');
+        setMessage(data.message || 'Unable to load your profile. Please try again.');
         setMessageType('error');
       }
     } catch (error) {
       console.error('Error fetching profile:', error);
       
-      // More specific error messages
+      // More specific and professional error messages
       if (error.name === 'AbortError') {
-        setMessage('Request timed out. Please check your connection and try again.');
+        setMessage('Request timed out. Please check your internet connection and try again.');
       } else if (error.message.includes('Failed to fetch')) {
-        setMessage('Cannot connect to server. Please ensure XAMPP is running and try again.');
+        setMessage('Unable to connect to the server. Please ensure you have an active internet connection.');
       } else if (error.message.includes('HTTP 404')) {
-        setMessage('API endpoint not found. Please check if editProfile.php exists.');
+        setMessage('Service temporarily unavailable. Please contact support if this continues.');
       } else if (error.message.includes('HTTP 500')) {
-        setMessage('Server error. Please check the PHP error logs.');
+        setMessage('Internal server error. Please try again later or contact support.');
       } else {
-        setMessage('Error loading profile: ' + error.message);
+        setMessage('An unexpected error occurred while loading your profile. Please try again.');
       }
       setMessageType('error');
     } finally {
@@ -154,21 +194,57 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setUserProfile(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    
+    // Handle contact number formatting
+    if (name === 'contact_number') {
+      // Remove any non-digit characters and limit to 10 digits
+      const cleanValue = value.replace(/\D/g, '').slice(0, 10);
+      setUserProfile(prev => ({
+        ...prev,
+        [name]: cleanValue
+      }));
+      
+      // Clear field error when user starts typing
+      if (fieldErrors[name]) {
+        setFieldErrors(prev => ({
+          ...prev,
+          [name]: ''
+        }));
+      }
+    } else {
+      setUserProfile(prev => ({
+        ...prev,
+        [name]: value
+      }));
+      
+      // Clear field error when user starts typing
+      if (fieldErrors[name]) {
+        setFieldErrors(prev => ({
+          ...prev,
+          [name]: ''
+        }));
+      }
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validate form before submission
+    if (!validateForm()) {
+      setMessage('Please correct the errors below and try again.');
+      setMessageType('error');
+      return;
+    }
+    
     setUpdating(true);
     setMessage('');
+    setFieldErrors({});
 
     try {
       const userId = localStorage.getItem('userId');
       if (!userId) {
-        setMessage('User not logged in');
+        setMessage('Session expired. Please log in again.');
         setMessageType('error');
         setUpdating(false);
         return;
@@ -203,21 +279,47 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
       if (!response.ok) {
         const errorText = await response.text();
         console.log('Update error response:', errorText);
-        throw new Error(`HTTP ${response.status}: ${errorText}`);
+        
+        // Try to parse error response as JSON
+        try {
+          const errorData = JSON.parse(errorText);
+          if (errorData.message) {
+            // Handle specific validation errors
+            if (errorData.message.includes('Contact number must be exactly 10 digits')) {
+              setFieldErrors({ contact_number: 'Please enter a valid 10-digit contact number' });
+              setMessage('Please enter a valid 10-digit contact number without spaces or special characters.');
+            } else if (errorData.message.includes('username') || errorData.message.includes('Username')) {
+              setFieldErrors({ username: errorData.message });
+              setMessage('Please check your username and try again.');
+            } else if (errorData.message.includes('email') || errorData.message.includes('Email')) {
+              setFieldErrors({ email: errorData.message });
+              setMessage('Please check your email address and try again.');
+            } else {
+              setMessage(errorData.message);
+            }
+          } else {
+            throw new Error(`Server error (${response.status})`);
+          }
+        } catch (parseError) {
+          throw new Error(`Server error (${response.status}): Unable to process request`);
+        }
+        setMessageType('error');
+        setUpdating(false);
+        return;
       }
       
       const contentType = response.headers.get('content-type');
       if (!contentType || !contentType.includes('application/json')) {
         const responseText = await response.text();
         console.log('Non-JSON update response:', responseText);
-        throw new Error('Server did not return JSON. Response: ' + responseText.substring(0, 200));
+        throw new Error('Server returned an invalid response. Please try again.');
       }
       
       const data = await response.json();
       console.log('Update response data:', data);
 
       if (data.success) {
-        setMessage('Profile updated successfully!');
+        setMessage('Your profile has been updated successfully!');
         setMessageType('success');
         
         // Update localStorage with new values
@@ -239,19 +341,19 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
         console.log('Profile updated and event dispatched');
         
       } else {
-        setMessage(data.message || 'Failed to update profile');
+        setMessage(data.message || 'Unable to update your profile. Please try again.');
         setMessageType('error');
       }
     } catch (error) {
       console.error('Error updating profile:', error);
       
-      // More specific error messages
+      // More specific and professional error messages
       if (error.name === 'AbortError') {
-        setMessage('Update timed out. Please try again.');
+        setMessage('Request timed out. Please check your internet connection and try again.');
       } else if (error.message.includes('Failed to fetch')) {
-        setMessage('Cannot connect to server. Please ensure XAMPP is running.');
+        setMessage('Unable to connect to the server. Please check your internet connection.');
       } else {
-        setMessage('Error updating profile: ' + error.message);
+        setMessage('An unexpected error occurred while updating your profile. Please try again.');
       }
       setMessageType('error');
     } finally {
@@ -262,7 +364,7 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
   if (loading) {
     return (
       <div className="edit-profile-container">
-        <div className="loading">Loading profile...</div>
+        <div className="loading">Loading your profile...</div>
       </div>
     );
   }
@@ -304,7 +406,9 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
                 onChange={handleInputChange}
                 required
                 placeholder="Enter your username"
+                className={fieldErrors.username ? 'error' : ''}
               />
+              {fieldErrors.username && <span className="field-error">{fieldErrors.username}</span>}
             </div>
 
             <div className="form-group">
@@ -322,7 +426,9 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
                 onChange={handleInputChange}
                 required
                 placeholder="Enter your email"
+                className={fieldErrors.email ? 'error' : ''}
               />
+              {fieldErrors.email && <span className="field-error">{fieldErrors.email}</span>}
             </div>
 
             <div className="form-group">
@@ -338,8 +444,13 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
                 name="contact_number"
                 value={userProfile.contact_number}
                 onChange={handleInputChange}
-                placeholder="Enter your contact number"
+                placeholder="Enter 10-digit contact number"
+                maxLength="10"
+                pattern="[0-9]{10}"
+                className={fieldErrors.contact_number ? 'error' : ''}
               />
+              {fieldErrors.contact_number && <span className="field-error">{fieldErrors.contact_number}</span>}
+              <small className="field-hint">Enter exactly 10 digits (e.g., 0123456789 or 9876543210)</small>
             </div>
 
             <div className="form-group">

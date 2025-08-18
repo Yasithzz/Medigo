@@ -1,11 +1,10 @@
-/* filepath: c:\Users\User\Desktop\Medigo\project\Medigo\frontend\src\Components\EditProfile.css */
 .edit-profile-container {
   min-height: calc(100vh - 70px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
   padding: 40px 20px;
-  background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+  background: white;
   box-sizing: border-box;
   margin: 0;
   width: 100%;
@@ -260,4 +259,33 @@
     padding: 14px 30px;
     font-size: 1rem;
   }
+}
+
+/* Add these styles to your EditProfile.css file */
+.field-error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  display: block;
+  font-weight: 500;
+}
+
+.field-hint {
+  color: #6c757d;
+  font-size: 0.8rem;
+  margin-top: 3px;
+  display: block;
+  font-style: italic;
+}
+
+.form-group input.error,
+.form-group textarea.error {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.form-group input.error:focus,
+.form-group textarea.error:focus {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
 }
