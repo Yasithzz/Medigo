@@ -90,7 +90,7 @@ export default function Login() {
   return (
     <div>
       <Navbar />
-      <br/><br/>
+    
       <div style={{
         position: 'relative',
         minHeight: '100vh',
@@ -101,6 +101,7 @@ export default function Login() {
         overflow: 'hidden'
       }}>
         <div className="home-bg-overlay"></div>
+          <br/><br/><br/><br/>  <br/><br/>
         <div className='content'>
           {showError && (
             <div className="error-popup">

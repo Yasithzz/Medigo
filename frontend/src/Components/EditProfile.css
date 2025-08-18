@@ -1,4 +1,5 @@
-.delivery-edit-profile-container {
+/* filepath: c:\Users\User\Desktop\Medigo\project\Medigo\frontend\src\Components\EditProfile.css */
+.edit-profile-container {
   min-height: calc(100vh - 70px);
   display: flex;
   justify-content: center;
@@ -10,7 +11,7 @@
   width: 100%;
 }
 
-.delivery-edit-profile-card {
+.edit-profile-card {
   background: white;
   border-radius: 20px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
@@ -21,35 +22,35 @@
   position: relative;
   z-index: 10;
   overflow: hidden;
-  border-top: 4px solid #ff6b35;
+  border-top: 4px solid #34495e;
 }
 
-.delivery-profile-header {
-  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+.profile-header {
+  background: linear-gradient(135deg, #34495e 0%, #34495ecc 100%);
   color: white;
   padding: 40px;
   text-align: center;
   position: relative;
 }
 
-.delivery-profile-header::before {
+.profile-header::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="delivery-pattern" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23delivery-pattern)"/></svg>');
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="pattern" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23pattern)"/></svg>');
   opacity: 0.3;
 }
 
-.delivery-profile-icon {
+.profile-icon {
   position: relative;
   z-index: 2;
   margin-bottom: 20px;
 }
 
-.delivery-profile-header h2 {
+.profile-header h2 {
   margin: 0 0 10px 0;
   font-size: 2.2rem;
   font-weight: 700;
@@ -57,7 +58,7 @@
   z-index: 2;
 }
 
-.delivery-profile-header p {
+.profile-header p {
   margin: 0;
   font-size: 1.1rem;
   opacity: 0.9;
@@ -65,16 +66,16 @@
   z-index: 2;
 }
 
-.delivery-loading {
+.loading {
   text-align: center;
   padding: 3rem;
-  color: #ff6b35;
+  color: #34495e;
   font-size: 1.2rem;
   font-weight: 600;
   position: relative;
 }
 
-.delivery-message {
+.message {
   padding: 15px 20px;
   border-radius: 12px;
   margin: 20px 40px;
@@ -87,34 +88,34 @@
   gap: 10px;
 }
 
-.delivery-message.success {
+.message.success {
   background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
   color: #155724;
   border: 2px solid #27ae60;
   box-shadow: 0 4px 12px rgba(39, 174, 96, 0.2);
 }
 
-.delivery-message.error {
+.message.error {
   background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
   color: #721c24;
   border: 2px solid #e74c3c;
   box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
 }
 
-.delivery-edit-profile-form {
+.edit-profile-form {
   padding: 40px;
   display: flex;
   flex-direction: column;
   gap: 25px;
 }
 
-.delivery-form-group {
+.form-group {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.delivery-form-group label {
+.form-group label {
   font-weight: 600;
   color: #1a2332;
   font-size: 1rem;
@@ -124,13 +125,13 @@
   position: relative;
 }
 
-.delivery-form-group label svg {
-  color: #ff6b35;
+.form-group label svg {
+  color: #34495e;
   opacity: 0.8;
 }
 
-.delivery-form-group input,
-.delivery-form-group textarea {
+.form-group input,
+.form-group textarea {
   padding: 15px 20px;
   border: 2px solid #e0e0e0;
   border-radius: 12px;
@@ -141,38 +142,38 @@
   color: #1a2332;
 }
 
-.delivery-form-group input:focus,
-.delivery-form-group textarea:focus {
+.form-group input:focus,
+.form-group textarea:focus {
   outline: none;
-  border-color: #ff6b35;
-  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+  border-color: #34495e;
+  box-shadow: 0 0 0 3px rgba(52, 73, 94, 0.1);
   background: #fff;
 }
 
-.delivery-form-group input:hover,
-.delivery-form-group textarea:hover {
-  border-color: #ff6b35;
+.form-group input:hover,
+.form-group textarea:hover {
+  border-color: #34495e;
 }
 
-.delivery-form-group textarea {
+.form-group textarea {
   resize: vertical;
   min-height: 100px;
   font-family: inherit;
 }
 
-.delivery-form-group input::placeholder,
-.delivery-form-group textarea::placeholder {
+.form-group input::placeholder,
+.form-group textarea::placeholder {
   color: #999;
 }
 
-.delivery-form-actions {
+.form-actions {
   margin-top: 20px;
   display: flex;
   justify-content: center;
 }
 
-.delivery-btn-update {
-  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+.btn-update {
+  background: linear-gradient(135deg, #34495e 0%, #34495ecc 100%);
   color: white;
   border: none;
   padding: 16px 40px;
@@ -182,35 +183,34 @@
   cursor: pointer;
   transition: all 0.3s ease;
   min-width: 200px;
-  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 6px 20px rgba(52, 73, 94, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
 }
 
-.delivery-btn-update:hover:not(:disabled) {
-  background: linear-gradient(135deg, #e55a2b 0%, #e67e35 100%);
+.btn-update:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2c3e50 0%, #2c3e50cc 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+  box-shadow: 0 8px 25px rgba(52, 73, 94, 0.4);
 }
 
-.delivery-btn-update:active {
+.btn-update:active {
   transform: translateY(0);
 }
 
-.delivery-btn-update:disabled {
+.btn-update:disabled {
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
-  background: linear-gradient(135deg, #cccccc 0%, #999999 100%);
 }
 
-.delivery-loading-icon {
-  animation: delivery-spin 1s linear infinite;
+.loading-icon {
+  animation: spin 1s linear infinite;
 }
 
-@keyframes delivery-spin {
+@keyframes spin {
   from {
     transform: rotate(0deg);
   }
@@ -221,51 +221,43 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .delivery-edit-profile-container {
-    padding: 20px 15px;
+  .edit-profile-container {
+    padding: 20px 10px;
   }
   
-  .delivery-profile-header {
+  .edit-profile-card {
+    max-width: 100%;
+  }
+  
+  .profile-header {
     padding: 30px 20px;
   }
   
-  .delivery-profile-header h2 {
+  .profile-header h2 {
     font-size: 1.8rem;
   }
   
-  .delivery-edit-profile-form {
+  .edit-profile-form {
     padding: 30px 20px;
-    gap: 20px;
   }
   
-  .delivery-message {
-    margin: 15px 20px;
+  .message {
+    margin: 20px 20px;
   }
 }
 
 @media (max-width: 480px) {
-  .delivery-edit-profile-container {
-    padding: 15px 10px;
+  .profile-header h2 {
+    font-size: 1.5rem;
   }
   
-  .delivery-profile-header {
-    padding: 25px 15px;
-  }
-  
-  .delivery-profile-header h2 {
-    font-size: 1.6rem;
-  }
-  
-  .delivery-profile-header p {
+  .profile-header p {
     font-size: 1rem;
   }
   
-  .delivery-edit-profile-form {
-    padding: 25px 15px;
-  }
-  
-  .delivery-btn-update {
-    min-width: 180px;
+  .btn-update {
+    min-width: 160px;
     padding: 14px 30px;
+    font-size: 1rem;
   }
 }
