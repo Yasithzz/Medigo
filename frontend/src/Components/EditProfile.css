@@ -1,13 +1,15 @@
 .edit-profile-container {
-  min-height: calc(100vh - 70px);
+  min-height: calc(100vh - 64px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 40px 20px;
-  background: white;
-  box-sizing: border-box;
+  padding: 0;
   margin: 0;
+  margin-top: 64px;
+  background: transparent;
+  box-sizing: border-box;
   width: 100%;
+  position: relative;
 }
 
 .edit-profile-card {
@@ -17,7 +19,7 @@
   padding: 0;
   width: 100%;
   max-width: 600px;
-  margin: 0 auto;
+  margin: 20px auto 40px auto;
   position: relative;
   z-index: 10;
   overflow: hidden;
@@ -85,6 +87,14 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+  animation: fadeInOut 2.5s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  15% { opacity: 1; transform: translateY(0); }
+  85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
 }
 
 .message.success {
@@ -221,11 +231,13 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .edit-profile-container {
-    padding: 20px 10px;
+    padding: 0;
+    margin-top: 64px;
   }
   
   .edit-profile-card {
     max-width: 100%;
+    margin: 15px auto 30px auto;
   }
   
   .profile-header {

@@ -207,7 +207,7 @@ export default function Home() {
                 </div>
                 <div className="contact-details">
                   <h4>Address</h4>
-                  <p>123 Healthcare Avenue<br/>Medical District, MD 12345</p>
+                  <p>123 Healthcare Avenue<br/>Colombo10</p>
                 </div>
               </div>
               <div className="contact-item">
@@ -218,7 +218,7 @@ export default function Home() {
                 </div>
                 <div className="contact-details">
                   <h4>Phone</h4>
-                  <p>+1 (555) 123-4567<br/>24/7 Emergency Line</p>
+                  <p>+94 752189332<br/>24/7 Emergency Line</p>
                 </div>
               </div>
               <div className="contact-item">
@@ -229,7 +229,7 @@ export default function Home() {
                 </div>
                 <div className="contact-details">
                   <h4>Email</h4>
-                  <p>info@medigo.com<br/>support@medigo.com</p>
+                  <p>info@medigo.com<br/>yasithaprabodhana2002@gmail.com</p>
                 </div>
               </div>
               <div className="contact-item">

@@ -1,85 +1,101 @@
-/* Order Manager Dashboard Layout */
-.ordermanager-dashboard-layout {
+/* Inventory Manager Dashboard Layout */
+.inventorymanager-dashboard {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  /* Add padding-top to account for fixed navbar */
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
   padding-top: 64px;
-  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e8 100%);
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 0;
 }
 
-.ordermanager-dashboard-content {
-  margin-left: 280px;
-  margin-top: 0;
-  min-height: calc(100vh - 64px);
-  width: calc(100% - 280px);
+.inventorymanager-dashboard-content {
+  width: 100%;
+  height: 100vh;
   overflow-y: auto;
-  overflow-x: hidden;
-  background: transparent;
-  position: relative;
-  top: 0;
+  background: white;
   padding: 0;
-  border: none;
-  outline: none;
+  margin: 0;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 /* Remove any default margins and padding from child containers */
-.ordermanager-dashboard-content > * {
+.inventorymanager-dashboard-content > * {
   margin: 0;
   padding: 0;
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+}
+
+/* Ensure form pages take full width */
+.inventorymanager-dashboard-content .edit-profile-container,
+.inventorymanager-dashboard-content .reset-password-container {
+  width: 100%;
+  margin: 0;
+  padding: 20px 20px 80px 20px;
+  min-height: calc(100vh - 64px);
+  background: white;
+  box-sizing: border-box;
+  position: relative;
+  top: 0;
+  overflow-y: auto;
+}
+
+/* Fix any spacing issues with edit profile card */
+.inventorymanager-dashboard-content .edit-profile-card {
+  margin-top: 0;
+  margin-bottom: 80px;
+  width: 100%;
+  max-width: 600px;
 }
 
 /* Responsive adjustments */
 @media (max-width: 1024px) {
-  .ordermanager-dashboard-content {
-    margin-left: 260px;
-    width: calc(100% - 260px);
+  .inventorymanager-dashboard-content {
+    padding: 16px;
   }
 }
 
 @media (max-width: 768px) {
-  .ordermanager-dashboard-content {
-    margin-left: 250px;
-    width: calc(100% - 250px);
+  .inventorymanager-dashboard-content {
+    padding: 12px;
   }
 }
 
 @media (max-width: 480px) {
-  .ordermanager-dashboard-content {
-    margin-left: 220px;
-    width: calc(100% - 220px);
+  .inventorymanager-dashboard-content {
+    padding: 8px;
   }
 }
 
-/* Common page wrapper for all order manager pages */
-.ordermanager-page-wrapper {
+/* Common page wrapper for all inventory manager pages */
+.inventorymanager-page-wrapper {
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  margin: 0;
   padding: 0;
-  min-height: calc(100vh - 64px);
-  display: block;
-  box-sizing: border-box;
-  margin: 0;
-  width: 100%;
   background: transparent;
+  box-sizing: border-box;
 }
 
-.ordermanager-page-container {
+.inventorymanager-page-container {
   background: white;
-  padding: 40px;
-  border-radius: 0;
-  box-shadow: none;
   width: 100%;
-  max-width: none;
-  margin: 0;
-  position: relative;
-  z-index: 10;
   min-height: calc(100vh - 64px);
-  border-left: 4px solid #2e7d32;
+  margin: 0;
+  padding: 32px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
 }
 
-.ordermanager-page-container h1 {
-  color: #2e7d32;
+.inventorymanager-page-container h1 {
+  color: #1976d2;
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 15px;
@@ -88,17 +104,17 @@
   position: relative;
 }
 
-.ordermanager-page-container h1::after {
+.inventorymanager-page-container h1::after {
   content: '';
   display: block;
   width: 100px;
   height: 4px;
-  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
   margin: 15px auto 0;
   border-radius: 2px;
 }
 
-.ordermanager-page-container p {
+.inventorymanager-page-container p {
   color: #666;
   font-size: 1.1rem;
   margin-bottom: 30px;
@@ -106,22 +122,22 @@
   line-height: 1.6;
 }
 
-/* Order Manager specific styling for cards and components */
-.ordermanager-card {
+/* Inventory Manager specific styling for cards and components */
+.inventorymanager-card {
   background: white;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.1);
-  border: 1px solid rgba(46, 125, 50, 0.1);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.1);
+  border: 1px solid rgba(25, 118, 210, 0.1);
   transition: all 0.3s ease;
 }
 
-.ordermanager-card:hover {
-  box-shadow: 0 8px 25px rgba(46, 125, 50, 0.15);
+.inventorymanager-card:hover {
+  box-shadow: 0 8px 25px rgba(25, 118, 210, 0.15);
   transform: translateY(-2px);
 }
 
-.ordermanager-card-header {
-  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+.inventorymanager-card-header {
+  background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
   color: white;
   padding: 20px;
   border-radius: 12px 12px 0 0;
@@ -129,13 +145,13 @@
   font-size: 1.1rem;
 }
 
-.ordermanager-card-body {
+.inventorymanager-card-body {
   padding: 25px;
 }
 
-/* Button styles for Order Manager */
-.ordermanager-btn {
-  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+/* Button styles for Inventory Manager */
+.inventorymanager-btn {
+  background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
   color: white;
   border: none;
   padding: 12px 24px;
@@ -148,20 +164,20 @@
   letter-spacing: 1px;
 }
 
-.ordermanager-btn:hover {
-  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+.inventorymanager-btn:hover {
+  background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
 }
 
-.ordermanager-btn.secondary {
+.inventorymanager-btn.secondary {
   background: transparent;
-  color: #2e7d32;
-  border: 2px solid #2e7d32;
+  color: #1976d2;
+  border: 2px solid #1976d2;
 }
 
-.ordermanager-btn.secondary:hover {
-  background: #2e7d32;
+.inventorymanager-btn.secondary:hover {
+  background: #1976d2;
   color: white;
 }
 

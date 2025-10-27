@@ -12,6 +12,7 @@ export default function ManageUsers() {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [deleteLoading, setDeleteLoading] = useState(false);
 
   const roles = [
     { value: '', label: 'All Roles' },
@@ -38,7 +39,7 @@ export default function ManageUsers() {
       if (searchTerm) params.append('search', searchTerm);
       if (roleFilter) params.append('role', roleFilter);
 
-      const response = await fetch(`http://localhost/Medigo/backend/api/Admin/manageUsers.php?${params}`);
+      const response = await fetch(`http://localhost/medigo/backend/api/Admin/manageUsers.php?${params}`);
       const data = await response.json();
 
       if (data.status === 'success') {
@@ -61,12 +62,12 @@ export default function ManageUsers() {
   // View user details
   const viewUserDetails = async (userId) => {
     try {
-      const response = await fetch('http://localhost/Medigo/backend/api/Admin/manageUsers.php', {
+      const response = await fetch('http://localhost/medigo/backend/api/Admin/manageUsers.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'get_user_details',
-          user_id: userId
+          user_id: parseInt(userId)
         })
       });
 
@@ -88,47 +89,107 @@ export default function ManageUsers() {
     setShowEditModal(true);
   };
 
-  // Update user
+  // Update user function
   const updateUser = async (updatedUser) => {
     try {
-      const response = await fetch('http://localhost/Medigo/backend/api/Admin/manageUsers.php', {
+      const payload = {
+        user_id: parseInt(updatedUser.user_id),
+        name: updatedUser.name.trim(),
+        email: updatedUser.email.trim().toLowerCase(),
+        role: updatedUser.role,
+        tel_no: updatedUser.tel_no || '',
+        address: updatedUser.address || ''
+      };
+
+      console.log('Updating user with payload:', payload);
+
+      const response = await fetch('http://localhost/medigo/backend/api/Admin/manageUsers.php', {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updatedUser)
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
       });
 
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
       const data = await response.json();
+      console.log('Update response:', data);
+
       if (data.status === 'success') {
         setShowEditModal(false);
         setRefreshTrigger(prev => prev + 1);
         setError('');
+        // Show success message
+        setError('');
+        setTimeout(() => {
+          setError('');
+        }, 3000);
       } else {
         setError(data.message || 'Failed to update user');
       }
     } catch (err) {
-      setError('Failed to update user');
+      console.error('Update error:', err);
+      setError('Failed to update user: ' + err.message);
     }
   };
 
-  // Delete user
+  // Enhanced delete user function with better error handling
   const deleteUser = async (userId) => {
     try {
-      const response = await fetch('http://localhost/Medigo/backend/api/Admin/manageUsers.php', {
+      setDeleteLoading(true);
+      console.log('Deleting user ID:', userId);
+      
+      const payload = {
+        user_id: parseInt(userId)
+      };
+
+      const response = await fetch('http://localhost/medigo/backend/api/Admin/manageUsers.php', {
         method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user_id: userId })
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
       });
 
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
       const data = await response.json();
+      console.log('Delete response:', data);
+
       if (data.status === 'success') {
         setShowDeleteModal(false);
         setRefreshTrigger(prev => prev + 1);
         setError('');
+        // Show success message briefly
+        const tempError = error;
+        setError('User deleted successfully!');
+        setTimeout(() => {
+          setError('');
+        }, 3000);
       } else {
-        setError(data.message || 'Failed to delete user');
+        // Handle specific error messages
+        if (data.message && data.message.includes('foreign key constraint')) {
+          setError('Cannot delete user: This user has related data (notifications, orders, etc.) that must be handled first.');
+        } else {
+          setError(data.message || 'Failed to delete user');
+        }
       }
     } catch (err) {
-      setError('Failed to delete user');
+      console.error('Delete error:', err);
+      if (err.message.includes('foreign key constraint')) {
+        setError('Cannot delete user: This user has related data that prevents deletion. Please contact an administrator.');
+      } else {
+        setError('Failed to delete user: ' + err.message);
+      }
+    } finally {
+      setDeleteLoading(false);
     }
   };
 
@@ -142,6 +203,16 @@ export default function ManageUsers() {
     return roleObj ? roleObj.label : role;
   };
 
+  // Clear error after some time
+  useEffect(() => {
+    if (error && !error.includes('success')) {
+      const timer = setTimeout(() => {
+        setError('');
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [error]);
+
   return (
     <div className="manage-users-container">
       <div className="manage-users-header">
@@ -150,8 +221,8 @@ export default function ManageUsers() {
       </div>
 
       {error && (
-        <div className="error-alert">
-          <span className="error-icon">⚠️</span>
+        <div className={`error-alert ${error.includes('success') ? 'success-alert' : ''}`}>
+          <span className="error-icon">{error.includes('success') ? '✅' : '⚠️'}</span>
           {error}
           <button onClick={() => setError('')} className="error-close">×</button>
         </div>
@@ -233,12 +304,15 @@ export default function ManageUsers() {
                       </span>
                     </td>
                     <td className="user-phone">{user.tel_no || 'N/A'}</td>
-                    <td className="user-created">{user.created_at}</td>
+                    <td className="user-created">
+                      {user.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}
+                    </td>
                     <td className="user-actions">
                       <button 
                         onClick={() => viewUserDetails(user.user_id)}
                         className="action-btn view-btn"
                         title="View Details"
+                        disabled={loading}
                       >
                         👁️
                       </button>
@@ -246,6 +320,7 @@ export default function ManageUsers() {
                         onClick={() => editUser(user)}
                         className="action-btn edit-btn"
                         title="Edit User"
+                        disabled={loading}
                       >
                         ✏️
                       </button>
@@ -254,8 +329,9 @@ export default function ManageUsers() {
                           onClick={() => confirmDelete(user)}
                           className="action-btn delete-btn"
                           title="Delete User"
+                          disabled={loading || deleteLoading}
                         >
-                          🗑️
+                          {deleteLoading && selectedUser?.user_id === user.user_id ? '⏳' : '🗑️'}
                         </button>
                       )}
                     </td>
@@ -308,7 +384,7 @@ export default function ManageUsers() {
                 </div>
                 <div className="detail-item">
                   <label>Account Created:</label>
-                  <span>{selectedUser.created_at}</span>
+                  <span>{selectedUser.created_at ? new Date(selectedUser.created_at).toLocaleString() : 'Not available'}</span>
                 </div>
               </div>
             </div>
@@ -341,7 +417,7 @@ export default function ManageUsers() {
         />
       )}
 
-      {/* Delete Confirmation Modal */}
+      {/* Enhanced Delete Confirmation Modal */}
       {showDeleteModal && selectedUser && (
         <div className="modal-overlay" onClick={() => setShowDeleteModal(false)}>
           <div className="modal-content delete-modal" onClick={(e) => e.stopPropagation()}>
@@ -359,17 +435,39 @@ export default function ManageUsers() {
                   {getRoleLabel(selectedUser.role)}
                 </span>
               </div>
-              <p className="warning-text">This action cannot be undone.</p>
+              <div className="warning-text">
+                <p><strong>Warning:</strong> This action cannot be undone.</p>
+                <p>This will permanently delete:</p>
+                <ul>
+                  <li>User account and profile data</li>
+                  <li>All notifications for this user</li>
+                  <li>Order history and related data</li>
+                  <li>Shopping cart items</li>
+                  <li>Password reset tokens</li>
+                </ul>
+              </div>
             </div>
             <div className="modal-footer">
-              <button onClick={() => setShowDeleteModal(false)} className="btn-secondary">
+              <button 
+                onClick={() => setShowDeleteModal(false)} 
+                className="btn-secondary"
+                disabled={deleteLoading}
+              >
                 Cancel
               </button>
               <button 
                 onClick={() => deleteUser(selectedUser.user_id)} 
                 className="btn-danger"
+                disabled={deleteLoading}
               >
-                Delete User
+                {deleteLoading ? (
+                  <>
+                    <span className="loading-spinner-small"></span>
+                    Deleting...
+                  </>
+                ) : (
+                  'Delete User'
+                )}
               </button>
             </div>
           </div>
@@ -379,31 +477,81 @@ export default function ManageUsers() {
   );
 }
 
-// Edit User Modal Component
+// Enhanced Edit User Modal Component
 function EditUserModal({ user, roles, onSave, onCancel, onError }) {
-  const [formData, setFormData] = useState({ ...user });
+  const [formData, setFormData] = useState({ 
+    user_id: user.user_id,
+    name: user.name || '',
+    email: user.email || '',
+    role: user.role || '',
+    tel_no: user.tel_no || '',
+    address: user.address || ''
+  });
   const [loading, setLoading] = useState(false);
+  const [formErrors, setFormErrors] = useState({});
+
+  const validateForm = () => {
+    const errors = {};
+
+    if (!formData.name.trim()) {
+      errors.name = 'Name is required';
+    } else if (formData.name.trim().length < 2) {
+      errors.name = 'Name must be at least 2 characters long';
+    }
+
+    if (!formData.email.trim()) {
+      errors.email = 'Email is required';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      errors.email = 'Please enter a valid email address';
+    }
+
+    if (!formData.role) {
+      errors.role = 'Role is required';
+    }
+
+    if (formData.tel_no && !/^\d{10}$/.test(formData.tel_no)) {
+      errors.tel_no = 'Phone number must be exactly 10 digits';
+    }
+
+    return errors;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
+    
+    const errors = validateForm();
+    setFormErrors(errors);
 
-    // Validate phone number
-    if (formData.tel_no && !/^\d{10}$/.test(formData.tel_no)) {
-      onError('Phone number must be exactly 10 digits');
-      setLoading(false);
+    if (Object.keys(errors).length > 0) {
       return;
     }
 
-    await onSave(formData);
-    setLoading(false);
+    setLoading(true);
+
+    try {
+      console.log('Submitting form data:', formData);
+      await onSave(formData);
+    } catch (error) {
+      onError('Failed to update user: ' + error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e) => {
+    const { name, value } = e.target;
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: value
     });
+
+    // Clear error for this field when user starts typing
+    if (formErrors[name]) {
+      setFormErrors({
+        ...formErrors,
+        [name]: ''
+      });
+    }
   };
 
   return (
@@ -417,40 +565,52 @@ function EditUserModal({ user, roles, onSave, onCancel, onError }) {
           <div className="modal-body">
             <div className="form-grid">
               <div className="form-group">
-                <label>Full Name</label>
+                <label>Full Name *</label>
                 <input
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
+                  placeholder="Enter full name"
+                  className={formErrors.name ? 'error' : ''}
                 />
+                {formErrors.name && <span className="field-error">{formErrors.name}</span>}
               </div>
+              
               <div className="form-group">
-                <label>Email Address</label>
+                <label>Email Address *</label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   required
+                  placeholder="Enter email address"
+                  className={formErrors.email ? 'error' : ''}
                 />
+                {formErrors.email && <span className="field-error">{formErrors.email}</span>}
               </div>
+              
               <div className="form-group">
-                <label>Role</label>
+                <label>Role *</label>
                 <select
                   name="role"
                   value={formData.role}
                   onChange={handleChange}
                   required
+                  className={formErrors.role ? 'error' : ''}
                 >
+                  <option value="">Select Role</option>
                   {roles.filter(r => r.value !== '').map(role => (
                     <option key={role.value} value={role.value}>
                       {role.label}
                     </option>
                   ))}
                 </select>
+                {formErrors.role && <span className="field-error">{formErrors.role}</span>}
               </div>
+              
               <div className="form-group">
                 <label>Phone Number</label>
                 <input
@@ -458,9 +618,13 @@ function EditUserModal({ user, roles, onSave, onCancel, onError }) {
                   name="tel_no"
                   value={formData.tel_no}
                   onChange={handleChange}
-                  placeholder="10 digits"
+                  placeholder="10 digits (optional)"
+                  maxLength="10"
+                  className={formErrors.tel_no ? 'error' : ''}
                 />
+                {formErrors.tel_no && <span className="field-error">{formErrors.tel_no}</span>}
               </div>
+              
               <div className="form-group full-width">
                 <label>Address</label>
                 <textarea
@@ -468,16 +632,34 @@ function EditUserModal({ user, roles, onSave, onCancel, onError }) {
                   value={formData.address}
                   onChange={handleChange}
                   rows="3"
+                  placeholder="Enter address (optional)"
+                  maxLength="255"
                 />
               </div>
             </div>
           </div>
           <div className="modal-footer">
-            <button type="button" onClick={onCancel} className="btn-secondary">
+            <button 
+              type="button" 
+              onClick={onCancel} 
+              className="btn-secondary"
+              disabled={loading}
+            >
               Cancel
             </button>
-            <button type="submit" className="btn-primary" disabled={loading}>
-              {loading ? 'Saving...' : 'Save Changes'}
+            <button 
+              type="submit" 
+              className="btn-primary" 
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <span className="loading-spinner-small"></span>
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
             </button>
           </div>
         </form>

@@ -1,6 +1,108 @@
 import React, { useState, useEffect } from 'react';
 import './ManageProducts.css';
 
+// CategorySelector Component
+const CategorySelector = ({ value, onChange, categories, name, required = false }) => {
+  const [showAddNew, setShowAddNew] = useState(false);
+  const [newCategory, setNewCategory] = useState('');
+  const [isAddingNew, setIsAddingNew] = useState(false);
+
+  const handleSelectChange = (e) => {
+    const selectedValue = e.target.value;
+    if (selectedValue === 'ADD_NEW') {
+      setShowAddNew(true);
+      setNewCategory('');
+    } else {
+      onChange(e);
+      setShowAddNew(false);
+    }
+  };
+
+  const handleAddNewCategory = () => {
+    if (newCategory.trim()) {
+      // Create a synthetic event to maintain consistency
+      const syntheticEvent = {
+        target: {
+          name: name,
+          value: newCategory.trim()
+        }
+      };
+      onChange(syntheticEvent);
+      setShowAddNew(false);
+      setNewCategory('');
+      setIsAddingNew(false);
+    }
+  };
+
+  const handleCancelAddNew = () => {
+    setShowAddNew(false);
+    setNewCategory('');
+    setIsAddingNew(false);
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleAddNewCategory();
+    } else if (e.key === 'Escape') {
+      handleCancelAddNew();
+    }
+  };
+
+  return (
+    <div className="category-selector">
+      {!showAddNew ? (
+        <select
+          name={name}
+          value={value}
+          onChange={handleSelectChange}
+          required={required}
+          className="category-dropdown"
+        >
+          <option value="">Select Category</option>
+          {categories.map(category => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+          <option value="ADD_NEW" className="add-new-option">
+            ➕ Add New Category
+          </option>
+        </select>
+      ) : (
+        <div className="add-new-category">
+          <input
+            type="text"
+            value={newCategory}
+            onChange={(e) => setNewCategory(e.target.value)}
+            onKeyDown={handleKeyPress}
+            placeholder="Enter new category name"
+            className="new-category-input"
+            autoFocus
+          />
+          <div className="add-category-buttons">
+            <button
+              type="button"
+              onClick={handleAddNewCategory}
+              className="confirm-add-btn"
+              disabled={!newCategory.trim()}
+            >
+              ✓
+            </button>
+            <button
+              type="button"
+              onClick={handleCancelAddNew}
+              className="cancel-add-btn"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export default function ManageProducts() {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
@@ -13,6 +115,9 @@ export default function ManageProducts() {
   const [modalType, setModalType] = useState(''); // 'view', 'edit', 'delete'
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [showAddModal, setShowAddModal] = useState(false);
+  
+  // Notification state
+  const [notification, setNotification] = useState({ show: false, message: '', type: '' });
 
   // Form states for editing/adding
   const [formData, setFormData] = useState({
@@ -32,6 +137,14 @@ export default function ManageProducts() {
   useEffect(() => {
     filterProducts();
   }, [products, searchTerm, categoryFilter]);
+
+  // Helper function to show notifications
+  const showNotification = (message, type = 'success') => {
+    setNotification({ show: true, message, type });
+    setTimeout(() => {
+      setNotification({ show: false, message: '', type: '' });
+    }, 3000); // Hide after 3 seconds
+  };
 
   // Helper function to get trade name - handles both 'trade_name' and 'description'
   const getTradeNameField = (product) => {
@@ -57,8 +170,10 @@ export default function ManageProducts() {
       
       if (data.status === 'success') {
         setProducts(data.products || []);
-        // Extract unique categories
-        const uniqueCategories = [...new Set(data.products.map(product => product.category))];
+        // Extract unique categories and sort them
+        const uniqueCategories = [...new Set(data.products.map(product => product.category))]
+          .filter(category => category) // Remove empty categories
+          .sort();
         setCategories(uniqueCategories);
       } else {
         throw new Error(data.message || 'Failed to fetch products');
@@ -142,6 +257,11 @@ export default function ManageProducts() {
       ...prev,
       [name]: value
     }));
+
+    // If a new category is added, update categories list
+    if (name === 'category' && value && !categories.includes(value)) {
+      setCategories(prev => [...prev, value].sort());
+    }
   };
 
   const handleSubmitEdit = async (e) => {
@@ -168,13 +288,13 @@ export default function ManageProducts() {
       if (data.status === 'success') {
         setShowModal(false);
         fetchProducts(); // Refresh the list
-        alert('Product updated successfully!');
+        showNotification('Product updated successfully!', 'success');
       } else {
         throw new Error(data.message || 'Failed to update product');
       }
     } catch (err) {
       console.error('Error updating product:', err);
-      alert('Error updating product: ' + err.message);
+      showNotification('Error updating product: ' + err.message, 'error');
     }
   };
 
@@ -201,13 +321,13 @@ export default function ManageProducts() {
       if (data.status === 'success') {
         setShowAddModal(false);
         fetchProducts(); // Refresh the list
-        alert('Product added successfully!');
+        showNotification('Product added successfully!', 'success');
       } else {
         throw new Error(data.message || 'Failed to add product');
       }
     } catch (err) {
       console.error('Error adding product:', err);
-      alert('Error adding product: ' + err.message);
+      showNotification('Error adding product: ' + err.message, 'error');
     }
   };
 
@@ -228,13 +348,13 @@ export default function ManageProducts() {
       if (data.status === 'success') {
         setShowModal(false);
         fetchProducts(); // Refresh the list
-        alert('Product deleted successfully!');
+        showNotification('Product deleted successfully!', 'success');
       } else {
         throw new Error(data.message || 'Failed to delete product');
       }
     } catch (err) {
       console.error('Error deleting product:', err);
-      alert('Error deleting product: ' + err.message);
+      showNotification('Error deleting product: ' + err.message, 'error');
     }
   };
 
@@ -252,6 +372,24 @@ export default function ManageProducts() {
 
   return (
     <div className="manage-products-container">
+      {/* Notification Toast */}
+      {notification.show && (
+        <div className={`notification-toast ${notification.type}`}>
+          <div className="notification-content">
+            <span className="notification-icon">
+              {notification.type === 'success' ? '✓' : '⚠️'}
+            </span>
+            <span className="notification-message">{notification.message}</span>
+            <button 
+              className="notification-close"
+              onClick={() => setNotification({ show: false, message: '', type: '' })}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="manage-products-header">
         <h1>Manage Products</h1>
         <p>View, edit, and manage your product inventory</p>
@@ -530,11 +668,11 @@ export default function ManageProducts() {
                     </div>
                     <div className="form-group">
                       <label>Category *</label>
-                      <input
-                        type="text"
+                      <CategorySelector
                         name="category"
                         value={formData.category}
                         onChange={handleInputChange}
+                        categories={categories}
                         required
                       />
                     </div>
@@ -663,11 +801,11 @@ export default function ManageProducts() {
                   </div>
                   <div className="form-group">
                     <label>Category *</label>
-                    <input
-                      type="text"
+                    <CategorySelector
                       name="category"
                       value={formData.category}
                       onChange={handleInputChange}
+                      categories={categories}
                       required
                     />
                   </div>

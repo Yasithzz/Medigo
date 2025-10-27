@@ -6,11 +6,6 @@
   box-sizing: border-box;
 }
 
-/* Add top padding to body to account for fixed navbar */
-body {
-  padding-top: 56px; /* Navbar height + 2px buffer */
-}
-
 .navbar {
   height: 54px;
   display: flex;

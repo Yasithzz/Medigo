@@ -1,10 +1,15 @@
+
 import React from 'react';
 import EditProfile from '../../Components/EditProfile';
+import CustomerNavbar from '../../Components/CustomerNavbar';
 
-export default function CustomerEditProfile() {
+const CustomerEditProfile = () => {
   return (
-    <EditProfile 
-      userRole="customer"
-    />
+    <>
+      <CustomerNavbar />
+      <EditProfile userRole="customer" />
+    </>
   );
-}
+};
+
+export default CustomerEditProfile;

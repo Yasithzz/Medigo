@@ -1,17 +1,43 @@
-// filepath: c:\Users\User\Desktop\Medigo\project\Medigo\frontend\src\Components\InventoryManagerNavbar.js
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './InventoryManagerNavbar.css';
 
 export default function InventoryManagerNavbar() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Update the getActiveButtonFromRoute function in InventoryManagerNavbar.js
+const getActiveButtonFromRoute = (pathname) => {
+  if (pathname === '/inventory-dashboard' || pathname === '/inventory-dashboard/') {
+    return 'home';
+  } else if (pathname.includes('/inventory-dashboard/products')) {
+    return 'products';
+  } else if (pathname.includes('/inventory-dashboard/stock')) {
+    return 'stock';
+  } else if (pathname.includes('/inventory-dashboard/alerts')) {
+    return 'alerts';
+  } else if (pathname.includes('/inventory-dashboard/reports')) {
+    return 'reports';
+  } else {
+    return 'home'; // default fallback
+  }
+};
+
   // Read user info directly from localStorage
   const [user, setUser] = useState({
     name: localStorage.getItem('userName') || '',
     role: localStorage.getItem('userRole') || '',
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  // Initialize activeButton with the correct route from the start
+  const [activeButton, setActiveButton] = useState(() => getActiveButtonFromRoute(location.pathname));
   const menuRef = useRef(null);
-  const navigate = useNavigate();
+
+  // Update active button when route changes
+  useEffect(() => {
+    const currentActiveButton = getActiveButtonFromRoute(location.pathname);
+    setActiveButton(currentActiveButton);
+  }, [location.pathname]);
 
   // No need to fetch from backend, just use localStorage
   useEffect(() => {
@@ -50,44 +76,50 @@ export default function InventoryManagerNavbar() {
   const handleEditProfile = (e) => {
     e.preventDefault();
     setMenuOpen(false); // Close the menu
-    navigate('/inventory-manager/editprofile'); // Navigate to inventory manager edit profile page
+    navigate('/inventory-dashboard/editprofile'); // Navigate to inventory manager edit profile page
   };
 
   const handleChangePassword = (e) => {
     e.preventDefault();
     setMenuOpen(false); // Close the menu
-    navigate('/inventory-manager/reset-password'); // Navigate to inventory manager password change
+    navigate('/inventory-dashboard/reset-password'); // Navigate to inventory manager password change
   };
 
-  const handleManageProducts = (e) => {
+  // Navigation button handlers - FIXED TO CLOSE MENU
+  const handleHome = (e) => {
     e.preventDefault();
+    setActiveButton('home');
     setMenuOpen(false); // Close the menu
-    navigate('/inventory-manager/manage-products'); // Navigate to product management
+    navigate('/inventory-dashboard');
   };
 
-  const handleInventory = (e) => {
+  const handleProducts = (e) => {
     e.preventDefault();
+    setActiveButton('products');
     setMenuOpen(false); // Close the menu
-    navigate('/inventory-manager/inventory'); // Navigate to inventory management
+    navigate('/inventory-dashboard/products');
   };
 
-  const handleSuppliers = (e) => {
-    e.preventDefault();
-    setMenuOpen(false); // Close the menu
-    navigate('/inventory-manager/suppliers'); // Navigate to supplier management
-  };
+// Update the handleStock function in InventoryManagerNavbar.js - FIXED TO CLOSE MENU
+const handleStock = (e) => {
+  e.preventDefault();
+  setActiveButton('stock');
+  setMenuOpen(false); // Close the menu
+  navigate('/inventory-dashboard/stock'); // This will go to ManageProduct
+};
 
   const handleReports = (e) => {
     e.preventDefault();
+    setActiveButton('reports');
     setMenuOpen(false); // Close the menu
-    navigate('/inventory-manager/reports'); // Navigate to inventory reports
+    navigate('/inventory-dashboard/reports');
   };
 
-  const handleNotifications = (e) => {
+  const handleAlerts = (e) => {
     e.preventDefault();
+    setActiveButton('alerts');
     setMenuOpen(false); // Close the menu
-    // You can add notifications functionality here later
-    alert('Notifications feature coming soon!');
+    navigate('/inventory-dashboard/alerts');
   };
 
   return (
@@ -95,6 +127,40 @@ export default function InventoryManagerNavbar() {
       <div className="inventorymanager-navbar-brand">
         Medigo <span className="inventorymanager-navbar-badge">Inventory Manager</span>
       </div>
+      
+      <div className="inventorymanager-navbar-buttons">
+        <button 
+          className={`inventorymanager-navbar-btn ${activeButton === 'home' ? 'active' : ''}`} 
+          onClick={handleHome}
+        >
+          <span>Home</span>
+        </button>
+        <button 
+          className={`inventorymanager-navbar-btn ${activeButton === 'products' ? 'active' : ''}`} 
+          onClick={handleProducts}
+        >
+          <span>Products</span>
+        </button>
+        <button 
+          className={`inventorymanager-navbar-btn ${activeButton === 'stock' ? 'active' : ''}`} 
+          onClick={handleStock}
+        >
+          <span>Stock</span>
+        </button>
+        <button 
+          className={`inventorymanager-navbar-btn ${activeButton === 'alerts' ? 'active' : ''}`} 
+          onClick={handleAlerts}
+        >
+          <span>Alerts</span>
+        </button>
+        <button 
+          className={`inventorymanager-navbar-btn ${activeButton === 'reports' ? 'active' : ''}`} 
+          onClick={handleReports}
+        >
+          <span>Reports</span>
+        </button>
+      </div>
+
       <div className="inventorymanager-navbar-profile" ref={menuRef}>
         <button
           className="inventorymanager-navbar-profile-btn"
@@ -104,9 +170,9 @@ export default function InventoryManagerNavbar() {
         >
           <span className="inventorymanager-navbar-profile-icon" aria-label="profile" role="img">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="16" cy="16" r="16" fill="#fff3e0"/>
-              <circle cx="16" cy="13" r="6" fill="#f57c00"/>
-              <ellipse cx="16" cy="24" rx="9" ry="5" fill="#f57c00"/>
+              <circle cx="16" cy="16" r="16" fill="#f3e5f5"/>
+              <circle cx="16" cy="13" r="6" fill="#9b59b6"/>
+              <ellipse cx="16" cy="24" rx="9" ry="5" fill="#9b59b6"/>
             </svg>
           </span>
           <div className="inventorymanager-navbar-profile-info">
@@ -116,29 +182,29 @@ export default function InventoryManagerNavbar() {
         </button>
         {menuOpen && (
           <div className="inventorymanager-navbar-profile-menu">
-            <a href="#notifications" onClick={handleNotifications}>
+            <a href="#home" onClick={handleHome}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/>
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/>
               </svg>
-              <span>Notifications</span>
+              <span>Dashboard</span>
             </a>
-            <a href="#inventory" onClick={handleInventory}>
+            <a href="#inventory" onClick={handleStock}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zM19 20H5V9h14v11zM20 7H4V4h16v3z" fill="currentColor"/>
               </svg>
-              <span>Inventory</span>
+              <span>Stock Management</span>
             </a>
-            <a href="#manage-products" onClick={handleManageProducts}>
+            <a href="#manage-products" onClick={handleProducts}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
               </svg>
-              <span>Manage Products</span>
+              <span>Product Management</span>
             </a>
-            <a href="#suppliers" onClick={handleSuppliers}>
+            <a href="#alerts" onClick={handleAlerts}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/>
               </svg>
-              <span>Suppliers</span>
+              <span>Stock Alerts</span>
             </a>
             <a href="#reports" onClick={handleReports}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

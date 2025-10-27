@@ -1,5 +1,5 @@
 <?php
-// filepath: c:\Users\User\Desktop\Medigo\project\Medigo\backend\controllers\BaseController.php
+// filepath: d:\2.2\medigo2\backend\controllers\BaseController.php
 
 class BaseController {
     protected $conn;
@@ -34,7 +34,9 @@ class BaseController {
     }
     
     protected function getInput() {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $method = $_SERVER['REQUEST_METHOD'];
+        
+        if ($method === 'POST') {
             $data = $_POST;
             if (empty($data)) {
                 $raw = file_get_contents("php://input");
@@ -44,7 +46,16 @@ class BaseController {
                 }
             }
             return $data;
+        } elseif ($method === 'PUT' || $method === 'DELETE') {
+            // FIXED: Handle JSON data for PUT and DELETE requests
+            $raw = file_get_contents("php://input");
+            $json = json_decode($raw, true);
+            if ($json) {
+                return $json;
+            }
+            return [];
         }
+        
         return $_GET;
     }
 }

@@ -121,21 +121,6 @@ export default function Login() {
             <form className="login-form" onSubmit={handleSubmit}>
               <h2 className="login-title">Login</h2>
               
-              {/* Test Accounts Info */}
-              <div style={{
-                background: 'rgba(255,255,255,0.1)',
-                padding: '10px',
-                borderRadius: '8px',
-                marginBottom: '20px',
-                fontSize: '12px',
-                color: '#fff'
-              }}>
-                <strong>Test Accounts:</strong><br/>
-                Super Admin: admin@test.com / admin123<br/>
-                Delivery: delivery@test.com / delivery123<br/>
-                Customer: customer@test.com / customer123
-              </div>
-              
               <div className="login-field">
                 <label htmlFor="email">Email</label>
                 <input

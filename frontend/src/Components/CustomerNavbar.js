@@ -1,23 +1,65 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './CustomerNavbar.css';
 
 export default function CustomerNavbar() {
-  // Read user info directly from localStorage
   const [user, setUser] = useState({
     name: localStorage.getItem('userName') || '',
     role: localStorage.getItem('userRole') || '',
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeButton, setActiveButton] = useState('home');
+  const [isScrolling, setIsScrolling] = useState(false);
+  const [notificationCount, setNotificationCount] = useState(0);
   const menuRef = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
-  // No need to fetch from backend, just use localStorage
   useEffect(() => {
     const name = localStorage.getItem('userName') || '';
     const role = localStorage.getItem('userRole') || '';
     setUser({ name, role });
   }, []);
+
+  // Set default active button based on current route
+  useEffect(() => {
+    const path = location.pathname;
+    if (path === '/customer-dashboard') {
+      setActiveButton('home');
+    } else if (path.includes('/products')) {
+      setActiveButton('products');
+    } else if (path.includes('/cart')) {
+      setActiveButton('cart');
+    } else if (path.includes('/orders')) {
+      setActiveButton('orders');
+    } else {
+      setActiveButton('home');
+    }
+  }, [location.pathname]);
+
+  // Handle scroll detection for contact section
+  useEffect(() => {
+    if (location.pathname === '/customer-dashboard') {
+      const handleScroll = () => {
+        if (isScrolling) return;
+        
+        const contactSection = document.getElementById('contact-section');
+        if (contactSection) {
+          const rect = contactSection.getBoundingClientRect();
+          const isInView = rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2;
+          
+          if (isInView) {
+            setActiveButton('contact');
+          } else if (window.scrollY < 100) {
+            setActiveButton('home');
+          }
+        }
+      };
+
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
+  }, [location.pathname, isScrolling]);
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -33,58 +75,106 @@ export default function CustomerNavbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [menuOpen]);
 
+  const fetchNotifications = () => {
+    const userId = localStorage.getItem('userId');
+    if (userId) {
+      fetch(`http://localhost/medigo/backend/api/getNotifications.php?user_id=${userId}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === 'success') {
+            setNotificationCount(data.unreadCount);
+          }
+        });
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications();
+  }, []);
+
+  // Subscribe to notification updates
+  useEffect(() => {
+    window.addEventListener('notificationsUpdate', fetchNotifications);
+    return () => window.removeEventListener('notificationsUpdate', fetchNotifications);
+  }, []);
+
   const handleLogout = (e) => {
     e.preventDefault();
-    // Clear all user session data from localStorage
-    localStorage.removeItem('userName');
-    localStorage.removeItem('userEmail');
-    localStorage.removeItem('userRole');
-    localStorage.removeItem('login_token');
-    // Clear any other user-related data
     localStorage.clear();
-    // Navigate to login page
     navigate('/login');
   };
 
   const handleEditProfile = (e) => {
     e.preventDefault();
-    setMenuOpen(false); // Close the menu
-    navigate('/customer-dashboard/editprofile'); // Navigate to customer edit profile page
+    setMenuOpen(false);
+    navigate('/customer-dashboard/editprofile');
   };
 
   const handleChangePassword = (e) => {
     e.preventDefault();
-    setMenuOpen(false); // Close the menu
-    navigate('/customer-dashboard/reset-password'); // Navigate to customer password change
+    setMenuOpen(false);
+    navigate('/customer-dashboard/reset-password');
   };
 
-  const handleOrders = (e) => {
+  const handleNotifications = (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    navigate('/customer-dashboard/notifications');
+  };
+
+  const handleMyOrders = (e) => {
     e.preventDefault();
     setMenuOpen(false);
     navigate('/customer-dashboard/orders');
   };
 
+  // Navbar button handlers with active state management
+  const handleHome = (e) => {
+    e.preventDefault();
+    setActiveButton('home');
+    setIsScrolling(true);
+    
+    if (location.pathname === '/customer-dashboard') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => setIsScrolling(false), 1000);
+    } else {
+      navigate('/customer-dashboard');
+    }
+  };
+
   const handleProducts = (e) => {
     e.preventDefault();
-    setMenuOpen(false);
+    setActiveButton('products');
     navigate('/customer-dashboard/products');
   };
 
-  const handleTrackOrder = (e) => {
+  const handleCart = (e) => {
     e.preventDefault();
-    setMenuOpen(false);
-    navigate('/customer-dashboard/track-order');
+    setActiveButton('cart');
+    navigate('/customer-dashboard/cart');
   };
 
-  const handleNotifications = (e) => {
+  const handleContactUs = (e) => {
     e.preventDefault();
-    setMenuOpen(false); // Close the menu
-    // You can add notifications functionality here later
-    alert('Notifications feature coming soon!');
-  };
-
-  const handleNavigation = (path) => {
-    navigate(path);
+    setActiveButton('contact');
+    setIsScrolling(true);
+    
+    if (location.pathname === '/customer-dashboard') {
+      const contactSection = document.getElementById('contact-section');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => setIsScrolling(false), 1000);
+      }
+    } else {
+      navigate('/customer-dashboard');
+      setTimeout(() => {
+        const contactSection = document.getElementById('contact-section');
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => setIsScrolling(false), 1000);
+        }
+      }, 500);
+    }
   };
 
   return (
@@ -95,28 +185,34 @@ export default function CustomerNavbar() {
       
       <div className="customer-navbar-nav">
         <button 
-          className="customer-navbar-btn"
-          onClick={() => handleNavigation('/customer-dashboard')}
+          className={`customer-navbar-btn ${activeButton === 'home' ? 'active' : ''}`} 
+          onClick={handleHome}
         >
-          Dashboard
+          Home
         </button>
         <button 
-          className="customer-navbar-btn"
-          onClick={() => handleNavigation('/customer-dashboard/orders')}
-        >
-          Orders
-        </button>
-        <button 
-          className="customer-navbar-btn"
-          onClick={() => handleNavigation('/customer-dashboard/products')}
+          className={`customer-navbar-btn ${activeButton === 'products' ? 'active' : ''}`} 
+          onClick={handleProducts}
         >
           Products
         </button>
         <button 
-          className="customer-navbar-btn"
-          onClick={() => handleNavigation('/customer-dashboard/track-order')}
+          className={`customer-navbar-btn ${activeButton === 'cart' ? 'active' : ''}`} 
+          onClick={handleCart}
         >
-          Track Order
+          Cart
+        </button>
+        <button 
+          className={`customer-navbar-btn ${activeButton === 'orders' ? 'active' : ''}`} 
+          onClick={handleMyOrders}
+        >
+          My Orders
+        </button>
+        <button 
+          className={`customer-navbar-btn ${activeButton === 'contact' ? 'active' : ''}`} 
+          onClick={handleContactUs}
+        >
+          Contact Us
         </button>
       </div>
 
@@ -138,6 +234,14 @@ export default function CustomerNavbar() {
             <span className="customer-navbar-profile-name">{user.name}</span>
             <span className="customer-navbar-profile-role">Customer</span>
           </div>
+          <span className="customer-navbar-bell-icon" style={{position:'relative',marginLeft:'16px'}}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill={notificationCount > 0 ? "red" : "currentColor"}/>
+            </svg>
+            {notificationCount > 0 && (
+              <span style={{position:'absolute',top:'-4px',right:'-4px',background:'red',color:'white',borderRadius:'50%',padding:'2px 6px',fontSize:'12px'}}>{notificationCount}</span>
+            )}
+          </span>
         </button>
         {menuOpen && (
           <div className="customer-navbar-profile-menu">
@@ -146,6 +250,12 @@ export default function CustomerNavbar() {
                 <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/>
               </svg>
               <span>Notifications</span>
+            </a>
+            <a href="#orders" onClick={handleMyOrders}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" fill="currentColor"/>
+              </svg>
+              <span>My Orders</span>
             </a>
             <a href="#editprofile" onClick={handleEditProfile}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

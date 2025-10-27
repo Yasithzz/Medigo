@@ -6,6 +6,7 @@ import ManageProducts from './Manage_products/ManageProducts';
 import ViewOrders from './View_orders/ViewOrders';
 import ViewSales from './View_sales/ViewSales';
 import AssignRoles from './Assign_roles/AssignRoles';
+import ViewFeedback from './ViewFeedback'; // NEW: Import ViewFeedback component
 import EditProfile from '../../Components/EditProfile';
 import AdminNavbar from '../../Components/AdminNavbar';
 import './AdminDashboard.css';
@@ -30,6 +31,7 @@ export default function AdminDashboard() {
           <Route path="orders" element={<ViewOrders />} />
           <Route path="sales" element={<ViewSales />} />
           <Route path="roles" element={<AssignRoles />} />
+          <Route path="feedback" element={<ViewFeedback />} /> {/* NEW: Customer Feedback route */}
           <Route path="editprofile" element={<EditProfile userRole="super_admin" />} />
           <Route path="reset-password" element={<ResetPassword/>} />
         </Routes>

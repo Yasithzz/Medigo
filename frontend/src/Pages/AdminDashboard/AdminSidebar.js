@@ -5,32 +5,13 @@ import './AdminSidebar.css';
 export default function AdminSidebar() {
   const location = useLocation();
 
-  // Always set the container to have sidebar open state
   useEffect(() => {
-    const container = document.querySelector('.adminview-container');
-    const assignRolesWrapper = document.querySelector('.assign-roles-wrapper');
-    
-    if (container) {
-      container.classList.add('sidebar-open');
-      container.classList.remove('sidebar-closed');
-    }
-    
-    // Also adjust assign roles wrapper if it exists
-    if (assignRolesWrapper) {
-      assignRolesWrapper.classList.add('sidebar-open');
-      assignRolesWrapper.classList.remove('sidebar-closed');
-    }
-    
-    // Apply to any other page containers
-    const allPageContainers = document.querySelectorAll('.page-container, .container, .main-content');
-    allPageContainers.forEach(container => {
-      container.classList.add('sidebar-open');
-      container.classList.remove('sidebar-closed');
-    });
-  }, []);
+    console.log('Current path:', location.pathname);
+  }, [location]);
 
-  // Function to determine if a link is active
+  // Function to check if a link is active
   const isActiveLink = (path) => {
+    // For the main dashboard route
     if (path === '/admin-dashboard' && location.pathname === '/admin-dashboard') {
       return true;
     }
@@ -89,8 +70,7 @@ export default function AdminSidebar() {
             >
               <span className="nav-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M16 7c0-2.21-1.79-4-4-4S8 4.79 8 7s1.79 4 4 4 4-1.79 4-4zm4 6v3h-3.5l-2.1 2.1L12 16h-1v-2h-1v2h-2v3H4v-3c0-2.66 5.33-4 8-4 .7 0 1.38.06 2.04.17" fill="currentColor"/>
-                  <path d="M24 16h-3v-3h-2v3h-3v2h3v3h2v-3h3v-2z" fill="currentColor"/>
+                  <path d="M16 7c0-2.21-1.79-4-4-4s-4 1.79-4 4 1.79 4 4 4 4-1.79 4-4zM12 14c-3.31 0-10 1.66-10 5v3h20v-3c0-3.34-6.69-5-10-5z" fill="currentColor"/>
                 </svg>
               </span>
               <span className="nav-text">User Management</span>
@@ -110,7 +90,6 @@ export default function AdminSidebar() {
             </Link>
           </li>
 
-
           <li>
             <Link 
               className={getLinkClass('/admin-dashboard/orders')} 
@@ -118,7 +97,8 @@ export default function AdminSidebar() {
             >
               <span className="nav-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1ZM10 6a2 2 0 0 1 4 0v1h-4V6Zm8 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h4v1a1 1 0 0 0 2 0V9h2v10Z" fill="currentColor"/>
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" fill="currentColor"/>
+                  <path d="M14 2v6h6" fill="currentColor"/>
                   <path d="M9 13h6a1 1 0 0 0 0-2H9a1 1 0 0 0 0 2Z" fill="currentColor"/>
                   <path d="M9 16h6a1 1 0 0 0 0-2H9a1 1 0 0 0 0 2Z" fill="currentColor"/>
                 </svg>
@@ -146,10 +126,26 @@ export default function AdminSidebar() {
             >
               <span className="nav-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11.5C14.8,12.6 13.9,13.5 12.8,13.5H11.2C10.1,13.5 9.2,12.6 9.2,11.5V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.4,8.7 10.4,10V11.3H13.6V10C13.6,8.7 12.8,8.2 12,8.2Z" fill="currentColor"/>
+                  <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1ZM10 6a2 2 0 0 1 4 0v1h-4V6Zm8 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h4v1a1 1 0 0 0 2 0V9h2v10Z" fill="currentColor"/>
                 </svg>
               </span>
               <span className="nav-text">Access Control</span>
+            </Link>
+          </li>
+          
+          {/* NEW: Customer Feedback Section */}
+          <li>
+            <Link 
+              className={getLinkClass('/admin-dashboard/feedback')} 
+              to="/admin-dashboard/feedback"
+            >
+              <span className="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 13.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-4.5h-3c0-2 1.54-3.5 3-3.5s3 1.5 3 3.5c0 .83-.67 1.5-1.5 1.5H13z" fill="currentColor"/>
+                  <path d="M12 4.5c-1.38 0-2.5 1.12-2.5 2.5 0 .55-.45 1-1 1s-1-.45-1-1c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5c0 .55-.45 1-1 1s-1-.45-1-1c0-1.38-1.12-2.5-2.5-2.5z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span className="nav-text">Customer Feedback</span>
             </Link>
           </li>
         </ul>

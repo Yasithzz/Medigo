@@ -31,7 +31,7 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
     order_manager: {
       title: 'Edit Order Manager Profile',
       description: 'Update your profile information and order management settings',
-      color: '#2ecc71',
+      color: '#1976d2',
       addressLabel: 'Work Address'
     },
     inventory_manager: {
@@ -195,6 +195,12 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     
+    // Clear any existing success message when user starts typing
+    if (messageType === 'success') {
+      setMessage('');
+      setMessageType('');
+    }
+    
     // Handle contact number formatting
     if (name === 'contact_number') {
       // Remove any non-digit characters and limit to 10 digits
@@ -337,6 +343,13 @@ export default function EditProfile({ userRole = 'user', title = 'Edit Profile',
             email: userProfile.email
           }
         }));
+        
+        // Wait for 2.5 seconds before refreshing the data
+        setTimeout(() => {
+          fetchUserProfile();
+          setMessage('');
+          setMessageType('');
+        }, 2500);
         
         console.log('Profile updated and event dispatched');
         

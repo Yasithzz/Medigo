@@ -1,0 +1,234 @@
+.deliverymanager-notifications-root {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  padding: 20px;
+}
+
+.deliverymanager-notifications-section {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.deliverymanager-notifications-container {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  min-height: 500px;
+}
+
+.deliverymanager-notifications-title {
+  color: #1a2332;
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-align: center;
+  border-bottom: 3px solid #ff6b35;
+  padding-bottom: 15px;
+}
+
+.deliverymanager-notifications-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.deliverymanager-notification-item {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.deliverymanager-notification-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: #ff6b35;
+}
+
+.notification-icon {
+  font-size: 1.8rem;
+  background: #ff6b35;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-message {
+  color: #1a2332;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.notification-date {
+  color: #6c757d;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.notification-unread-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff6b35;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.deliverymanager-notifications-readall-btn {
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 25px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 200px;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.deliverymanager-notifications-readall-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+  background: linear-gradient(135deg, #f7931e, #ff6b35);
+}
+
+.deliverymanager-notifications-readall-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+.deliverymanager-notifications-readall-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.no-notifications {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6c757d;
+}
+
+.no-notifications-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+.no-notifications h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #1a2332;
+}
+
+.no-notifications p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.loading-message, .error-message {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 1.2rem;
+  color: #6c757d;
+}
+
+.error-message {
+  color: #dc3545;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .deliverymanager-notifications-root {
+    padding: 10px;
+  }
+
+  .deliverymanager-notifications-container {
+    padding: 20px;
+  }
+
+  .deliverymanager-notifications-title {
+    font-size: 1.8rem;
+  }
+
+  .deliverymanager-notification-item {
+    padding: 15px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .notification-icon {
+    margin-bottom: 10px;
+  }
+
+  .notification-unread-badge {
+    position: static;
+    margin-top: 10px;
+    display: inline-block;
+  }
+
+  .deliverymanager-notifications-readall-btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .deliverymanager-notifications-title {
+    font-size: 1.5rem;
+  }
+
+  .notification-message {
+    font-size: 1rem;
+  }
+
+  .notification-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+  }
+}

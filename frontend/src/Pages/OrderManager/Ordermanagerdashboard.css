@@ -1,0 +1,172 @@
+/* Remove browser default margins only for order manager pages */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Order Manager Dashboard Layout */
+.ordermanager-dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e8 100%);
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.ordermanager-dashboard-content {
+  flex: 1;
+  margin-top: 64px;
+  padding: 0;
+  width: 100%;
+  background: transparent;
+  position: relative;
+}
+
+/* Remove any default margins and padding from child containers */
+.ordermanager-dashboard-content > * {
+  margin: 0;
+  padding: 0;
+}
+
+/* Common page wrapper for all order manager pages */
+/* Common page wrapper for all order manager pages */
+.ordermanager-page-wrapper {
+  width: 100%;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+.ordermanager-page-container {
+  background: white;
+  padding: 32px 32px 32px 32px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  min-height: calc(100vh - 64px);
+}
+
+/* Order Manager specific styling */
+.ordermanager-page-container h1 {
+  color: #2e7d32;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 15px 0;
+  text-align: center;
+  padding: 20px 0 0 0;
+  width: 100%;
+}
+
+.ordermanager-page-container p {
+  color: #666;
+  font-size: 1.1rem;
+  margin: 0 0 30px 0;
+  padding: 0;
+  text-align: center;
+  width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ordermanager-page-wrapper {
+    padding: 0;
+  }
+  
+  .ordermanager-page-container {
+    padding: 30px 20px;
+  }
+  
+  .ordermanager-page-container h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ordermanager-page-container h1 {
+    font-size: 1.8rem;
+  }
+  
+  .ordermanager-page-container p {
+    font-size: 1rem;
+  }
+}
+
+/* Orders table styling */
+.orders-list {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.orders-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #333;
+}
+
+.orders-table tr:hover {
+  background-color: #f8f8f8;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.status-pending {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.status-processing {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-completed {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-cancelled {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.view-order-btn {
+  padding: 6px 12px;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.view-order-btn:hover {
+  background-color: #1b5e20;
+}

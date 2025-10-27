@@ -1,14 +1,17 @@
-/* filepath: c:\Users\User\Desktop\Medigo\project\Medigo\frontend\src\Components\InventoryManagerNavbar.css */
 .inventorymanager-navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, #ff8f00 0%, #f57c00 100%);
+  background: linear-gradient(135deg, #843fb9 0%, #560891 100%);
   color: white;
   padding: 1rem 2rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
+  height: 64px;
 }
 
 .inventorymanager-navbar-brand {
@@ -25,6 +28,44 @@
   border-radius: 1rem;
   font-size: 0.875rem;
   font-weight: 500;
+}
+
+/* Navigation Buttons */
+.inventorymanager-navbar-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inventorymanager-navbar-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-size: 0.875rem;
+}
+
+.inventorymanager-navbar-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.inventorymanager-navbar-btn.active {
+  background: rgba(255, 255, 255, 0.9);
+  color: #9b59b6;
+  border-color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.inventorymanager-navbar-btn.active:hover {
+  background: rgba(255, 255, 255, 1);
+  color: #8e44ad;
 }
 
 .inventorymanager-navbar-profile {
@@ -96,17 +137,17 @@
 }
 
 .inventorymanager-navbar-profile-menu a:hover {
-  background: #fff3e0;
-  color: #f57c00;
+  background: #f3e5f5;
+  color: #9b59b6;
 }
 
 .inventorymanager-navbar-profile-menu a svg {
-  color: #f57c00;
+  color: #9b59b6;
   flex-shrink: 0;
 }
 
 .inventorymanager-navbar-profile-menu a:hover svg {
-  color: #f57c00;
+  color: #9b59b6;
 }
 
 /* Responsive design */
@@ -122,6 +163,20 @@
   .inventorymanager-navbar-badge {
     font-size: 0.75rem;
     padding: 0.125rem 0.5rem;
+  }
+
+  .inventorymanager-navbar-buttons {
+    gap: 0.25rem;
+  }
+
+  .inventorymanager-navbar-btn span {
+    display: none;
+  }
+
+  .inventorymanager-navbar-btn {
+    padding: 0.5rem;
+    min-width: 40px;
+    text-align: center;
   }
 
   .inventorymanager-navbar-profile-info {

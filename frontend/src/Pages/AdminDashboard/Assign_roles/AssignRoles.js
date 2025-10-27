@@ -20,9 +20,60 @@ export default function AssignRoles() {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [passwordStrength, setPasswordStrength] = useState(null);
+
+  const checkPasswordStrength = (password) => {
+    const criteria = {
+      length: password.length >= 8,
+      uppercase: /[A-Z]/.test(password),
+      lowercase: /[a-z]/.test(password),
+      number: /[0-9]/.test(password),
+      special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+    };
+    
+    const score = Object.values(criteria).filter(Boolean).length;
+    
+    // Calculate percentage based on criteria met
+    const percentage = (score / 5) * 100;
+    
+    if (score === 0) return { 
+      text: 'Very Weak', 
+      color: '#ff0000', 
+      percentage: 20,
+      criteria 
+    };
+    if (score === 1) return { 
+      text: 'Weak', 
+      color: '#ff4444', 
+      percentage: 40,
+      criteria 
+    };
+    if (score === 2 || score === 3) return { 
+      text: 'Medium', 
+      color: '#ffaa00', 
+      percentage: 60,
+      criteria 
+    };
+    if (score === 4) return { 
+      text: 'Strong', 
+      color: '#2ecc71', 
+      percentage: 80,
+      criteria 
+    };
+    return { 
+      text: 'Very Strong', 
+      color: '#27ae60', 
+      percentage: 100,
+      criteria 
+    };
+  };
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    
+    if (e.target.name === 'password') {
+      setPasswordStrength(checkPasswordStrength(e.target.value));
+    }
   };
 
   const handleSubmit = (e) => {
@@ -30,6 +81,18 @@ export default function AssignRoles() {
     
     // Prevent double submission
     if (isSubmitting) {
+      return;
+    }
+
+    // Validate password
+    if (form.password.length < 8) {
+      alert('Password must be at least 8 characters long');
+      return;
+    }
+
+    const passwordCheck = checkPasswordStrength(form.password);
+    if (passwordCheck.text === 'Weak') {
+      alert('Password is too weak. Please include a mix of uppercase, lowercase, numbers, and special characters.');
       return;
     }
 
@@ -162,7 +225,51 @@ export default function AssignRoles() {
           </div>
           <div className="assign-field">
             <label htmlFor="password">Password</label>
-            <input type="password" id="password" name="password" value={form.password} onChange={handleChange} required />
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              value={form.password} 
+              onChange={handleChange} 
+              required 
+              placeholder="Min. 8 characters with mixed case, numbers & symbols"
+            />
+            {passwordStrength && (
+              <div className="password-strength">
+                <div className="strength-bar">
+                  <div 
+                    className="strength-fill" 
+                    style={{ 
+                      width: `${passwordStrength.percentage}%`,
+                      backgroundColor: passwordStrength.color 
+                    }}
+                  ></div>
+                </div>
+                <span style={{ color: passwordStrength.color }}>
+                  {passwordStrength.text}
+                </span>
+              </div>
+            )}
+            <div className="password-requirements">
+              <p>Password must contain:</p>
+              <ul>
+                <li style={{ color: passwordStrength?.criteria?.length ? '#27ae60' : '#666' }}>
+                  {passwordStrength?.criteria?.length ? '✓' : '○'} At least 8 characters
+                </li>
+                <li style={{ color: passwordStrength?.criteria?.uppercase ? '#27ae60' : '#666' }}>
+                  {passwordStrength?.criteria?.uppercase ? '✓' : '○'} Uppercase letter (A-Z)
+                </li>
+                <li style={{ color: passwordStrength?.criteria?.lowercase ? '#27ae60' : '#666' }}>
+                  {passwordStrength?.criteria?.lowercase ? '✓' : '○'} Lowercase letter (a-z)
+                </li>
+                <li style={{ color: passwordStrength?.criteria?.number ? '#27ae60' : '#666' }}>
+                  {passwordStrength?.criteria?.number ? '✓' : '○'} Number (0-9)
+                </li>
+                <li style={{ color: passwordStrength?.criteria?.special ? '#27ae60' : '#666' }}>
+                  {passwordStrength?.criteria?.special ? '✓' : '○'} Special character (!@#$%^&*)
+                </li>
+              </ul>
+            </div>
           </div>
           <div className="assign-field">
             <label htmlFor="confirmPassword">Confirm Password</label>

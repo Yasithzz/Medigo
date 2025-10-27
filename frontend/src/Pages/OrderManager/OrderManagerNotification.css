@@ -1,0 +1,98 @@
+.ordermanager-notifications-root {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.ordermanager-notifications-section {
+  padding: 90px 0 32px 0;
+}
+
+.ordermanager-notifications-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  padding: 32px;
+}
+
+.ordermanager-notifications-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #1976d2;
+}
+
+.ordermanager-notifications-list {
+  list-style: none;
+  padding: 0;
+}
+
+.ordermanager-notification-item {
+  padding: 16px;
+  border-bottom: 1px solid #e3e3e3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  transition: background-color 0.3s ease;
+}
+
+.ordermanager-notification-item:hover {
+  background-color: #f8f9fa;
+}
+
+.notification-message {
+  font-size: 1.1rem;
+  color: #333;
+  flex-grow: 1;
+}
+
+.notification-date {
+  font-size: 0.95rem;
+  color: #90caf9;
+  min-width: 120px;
+  text-align: right;
+}
+
+.notification-unread-badge {
+  background-color: #f44336;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ordermanager-notifications-readall-btn {
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
+}
+
+.ordermanager-notifications-readall-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+}
+
+.loading-message {
+  color: #1976d2;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.error-message {
+  color: #d32f2f;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
