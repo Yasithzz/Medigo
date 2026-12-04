@@ -80,12 +80,6 @@ DATABASE_URL=your_database_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-## 📸 Screenshots
-<!-- Add screenshots to a /screenshots folder and link them -->
-| Dashboard | Inventory |
-|---|---|
-| ![Dashboard](screenshots/dashboard.png) | ![Inventory](screenshots/inventory.png) |
-
 ## 🗺 Roadmap
 - [ ] Feature one
 - [ ] Feature two
