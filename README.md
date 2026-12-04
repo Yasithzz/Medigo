@@ -2,39 +2,24 @@
 
 **A wholesale pharmaceutical management system**
 
-Medigo helps pharmaceutical wholesalers manage their day-to-day operations in one place, including inventory, orders, suppliers, and customers.
+Medigo is designed to help pharmaceutical wholesalers manage their day-to-day operations from a single platform, with a clear separation between the server-side logic and the user interface.
 
-## 📌 Table of Contents
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Environment Variables](#-environment-variables)
-- [Screenshots](#-screenshots)
-- [Roadmap](#-roadmap)
-- [Contributing](#-contributing)
-- [Author](#-author)
+## ✨ Overview
 
-## ✨ Features
-<!-- Keep only what your system actually does -->
-- 📦 Product and inventory management (stock levels, batch numbers, expiry dates)
-- 🧾 Order and invoice management
-- 🏭 Supplier and customer management
-- 🔐 User authentication and role-based access
-- 📊 Reports and dashboard
+Wholesale pharmaceutical businesses deal with large stock volumes, many suppliers and customers, and strict record keeping. Medigo aims to simplify this by bringing the core workflows together in one system:
 
-## 🛠 Tech Stack
-| Layer | Technology |
-|---|---|
-| Frontend | <!-- e.g. React, Tailwind CSS --> |
-| Backend | <!-- e.g. Node.js, Express --> |
-| Database | <!-- e.g. MongoDB / MySQL --> |
+- 📦 Product and inventory management
+- 🧾 Order handling
+- 🏭 Supplier and customer records
+- 🔐 User access to the system
 
 ## 📁 Project Structure
+
 ```
 Medigo/
-├── backend/     # Server-side code and APIs
-├── frontend/    # Client-side user interface
+├── backend/     # Server-side application and business logic
+├── frontend/    # User interface of the application
+├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
@@ -42,56 +27,40 @@ Medigo/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- <!-- e.g. Node.js v18+ -->
-- <!-- e.g. MongoDB / MySQL -->
+
 - Git
+- The runtime and package manager required by the `backend` and `frontend` folders
 
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/Yasithzz/Medigo.git
    cd Medigo
    ```
 
-2. **Set up the backend**
-   ```bash
-   cd backend
-   npm install
-   npm start
-   ```
+2. **Run the backend**
 
-3. **Set up the frontend** (in a new terminal)
-   ```bash
-   cd frontend
-   npm install
-   npm start
-   ```
+   Open the `backend` folder, install its dependencies, and start the server.
 
-4. Open the app in your browser at `http://localhost:3000`
-   <!-- change the port if needed -->
+3. **Run the frontend**
 
-## 🔑 Environment Variables
-Create a `.env` file in the `backend` folder:
+   In a separate terminal, open the `frontend` folder, install its dependencies, and start the application.
 
-```env
-PORT=5000
-DATABASE_URL=your_database_connection_string
-JWT_SECRET=your_secret_key
-```
-
-## 🗺 Roadmap
-- [ ] Feature one
-- [ ] Feature two
+4. Open the frontend in your browser and connect it to the running backend.
 
 ## 🤝 Contributing
-Contributions are welcome.
-1. Fork the project
-2. Create your branch (`git checkout -b feature/your-feature`)
+
+Contributions, ideas, and feedback are welcome.
+
+1. Fork the repository
+2. Create a new branch (`git checkout -b feature/your-feature`)
 3. Commit your changes (`git commit -m "Add your feature"`)
-4. Push to the branch (`git push origin feature/your-feature`)
+4. Push the branch (`git push origin feature/your-feature`)
 5. Open a Pull Request
 
 ## 👤 Author
+
 **Yasitha Prabodhana**
-- GitHub: [@Yasithzz](https://github.com/Yasithzz)
+GitHub: [@Yasithzz](https://github.com/Yasithzz)
